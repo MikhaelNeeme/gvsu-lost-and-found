@@ -1,38 +1,46 @@
-"""Core controller for the GVSU Lost and Found System."""
+"""Core controller for the GVSU Lost and Found System (Release 2)."""
 
 from typing import Dict, List, Optional
 from models import (
     AuthenticationError,
+    AuthorizationError,
     Claim,
     DuplicateClaimError,
     ItemReport,
+    Notification,
     User,
 )
-from services import GVSUAuthService, MapAPIService
+from services import GVSUAuthService, MapAPIService, MatchingService
+from storage import DatabaseStorage
 
 
 class LostAndFoundSystem:
-    """Controller implementing all 7 GVSU Lost and Found System use cases."""
+    """Controller implementing UC1-UC7 with persistence and matching."""
 
     def __init__(
         self,
         auth_service: Optional[GVSUAuthService] = None,
         map_service: Optional[MapAPIService] = None,
+        storage: Optional[DatabaseStorage] = None,
     ) -> None:
-        """Initialize the system with external services and empty storage."""
+        """Initialize services, load persisted reports, and sync map pins."""
         self.auth_service = auth_service or GVSUAuthService()
         self.map_service = map_service or MapAPIService()
-        self.reports: Dict[int, ItemReport] = {}
+        self.storage = storage or DatabaseStorage(":memory:")
+        self.reports: Dict[int, ItemReport] = self.storage.load_reports()
         self.current_user: Optional[User] = None
-        self._next_report_id: int = 1
-        self._next_claim_id: int = 1
+        for rep in self.reports.values():
+            if rep.status != "RESOLVED":
+                self.map_service.add_marker(rep.report_id, rep.location)
 
     def log_in(self, username: str, password: str) -> bool:
         """UC2: Log In via the GVSU Authentication System."""
-        is_valid = self.auth_service.verify_credentials(username, password)
-        if is_valid:
+        if self.auth_service.verify_credentials(username, password):
+            clean_user = username.strip().lower()
+            role = self.auth_service.get_user_role(clean_user)
             self.current_user = User(
-                username=username.strip().lower(),
+                username=clean_user,
+                role=role,
                 is_authenticated=True,
             )
             return True
@@ -44,12 +52,55 @@ class LostAndFoundSystem:
         self.current_user = None
 
     def _require_login(self) -> User:
-        """Ensure the current user has completed the Log In use case."""
+        """Verify precondition that the user is logged in."""
         if self.current_user is None or not self.current_user.is_authenticated:
             raise AuthenticationError(
-                "User must complete the Log In use case before this action."
+                "User must be logged in before performing this action."
             )
         return self.current_user
+
+    def _create_report(
+        self,
+        report_type: str,
+        description: str,
+        timestamp: str,
+        location: str,
+    ) -> ItemReport:
+        """Validate inputs, persist a report, pin map, and run matching."""
+        user = self._require_login()
+        if not description.strip():
+            raise ValueError("Item description cannot be empty.")
+        clean_loc = location.strip()
+        coords = self.map_service.get_coordinates(clean_loc)
+        report = ItemReport(
+            report_id=0,
+            report_type=report_type,
+            description=description.strip(),
+            timestamp=timestamp.strip(),
+            location=clean_loc,
+            reporter_username=user.username,
+            status="OPEN",
+            coordinates=coords,
+        )
+        report.report_id = self.storage.insert_report(report)
+        self.reports[report.report_id] = report
+        self.map_service.add_marker(report.report_id, report.location)
+        self._notify_matches(report)
+        return report
+
+    def _notify_matches(self, new_report: ItemReport) -> None:
+        """Create notifications when automatic matching finds candidates."""
+        matches = MatchingService.find_potential_matches(
+            new_report,
+            list(self.reports.values()),
+        )
+        for match in matches:
+            msg = (
+                f"Potential match for Report #{match.report_id}: "
+                f"Report #{new_report.report_id} ({new_report.description}) "
+                f"at {new_report.location}."
+            )
+            self.storage.insert_notification(match.reporter_username, msg)
 
     def report_lost_item(
         self,
@@ -57,21 +108,8 @@ class LostAndFoundSystem:
         time_lost: str,
         location: str,
     ) -> ItemReport:
-        """UC3: Report Lost Item (includes Log In, uses Map API)."""
-        user = self._require_login()
-        self.map_service.display_map_for_location(location)
-        report = ItemReport(
-            report_id=self._next_report_id,
-            report_type="LOST",
-            description=description.strip(),
-            timestamp=time_lost.strip(),
-            location=location.strip(),
-            reporter_username=user.username,
-            status="OPEN",
-        )
-        self.reports[report.report_id] = report
-        self._next_report_id += 1
-        return report
+        """UC3: Report Lost Item (Req5, Req6)."""
+        return self._create_report("LOST", description, time_lost, location)
 
     def report_found_item(
         self,
@@ -79,21 +117,8 @@ class LostAndFoundSystem:
         time_found: str,
         location: str,
     ) -> ItemReport:
-        """UC4: Report Found Item (includes Log In, uses Map API)."""
-        user = self._require_login()
-        self.map_service.display_map_for_location(location)
-        report = ItemReport(
-            report_id=self._next_report_id,
-            report_type="FOUND",
-            description=description.strip(),
-            timestamp=time_found.strip(),
-            location=location.strip(),
-            reporter_username=user.username,
-            status="OPEN",
-        )
-        self.reports[report.report_id] = report
-        self._next_report_id += 1
-        return report
+        """UC4: Report Found Item (Req7, Req8)."""
+        return self._create_report("FOUND", description, time_found, location)
 
     def search_for_item(
         self,
@@ -101,7 +126,9 @@ class LostAndFoundSystem:
         location: str = "",
         date: str = "",
     ) -> List[ItemReport]:
-        """UC1: Search for Item across saved open reports."""
+        """UC1: Search for Item with spatial Map API lookup (Req1, Req2)."""
+        if location.strip():
+            self.map_service.spatial_search(location)
         return [
             report
             for report in self.reports.values()
@@ -113,37 +140,54 @@ class LostAndFoundSystem:
         ]
 
     def get_report_details(self, report_id: int) -> ItemReport:
-        """Retrieve a specific report's details by report_id."""
+        """Retrieve a specific report by its unique tracking ID."""
         if report_id not in self.reports:
             raise KeyError(f"Report #{report_id} does not exist.")
         return self.reports[report_id]
 
-    def reject_duplicate_claim(self, report: ItemReport) -> None:
-        """UC7: Reject Duplicate Claim (extends Claim Item)."""
-        if len(report.claims) > 0:
-            raise DuplicateClaimError(
-                f"Item report #{report.report_id} has already been claimed."
-            )
+    def reject_duplicate_claim(
+        self,
+        report: ItemReport,
+        claimant_username: str,
+    ) -> None:
+        """UC7: Evaluate claim history and block duplicate claims."""
+        for existing in report.claims:
+            if existing.claimant_username == claimant_username:
+                raise DuplicateClaimError(
+                    f"Duplicate pending claim blocked for "
+                    f"Report #{report.report_id}."
+                )
 
     def claim_item(
         self,
         report_id: int,
         ownership_details: str,
+        proof_file: str = "",
     ) -> Claim:
-        """UC5: Claim Item (includes Log In, extended by UC7)."""
+        """UC5: Claim Item, flag Pending Claim, and notify finder."""
         user = self._require_login()
         report = self.get_report_details(report_id)
         if report.report_type != "FOUND":
             raise ValueError("Claims can only be filed for FOUND reports.")
-        self.reject_duplicate_claim(report)
+        if not ownership_details.strip():
+            raise ValueError("Proof of ownership details are required.")
+        self.reject_duplicate_claim(report, user.username)
         claim = Claim(
-            claim_id=self._next_claim_id,
+            claim_id=0,
             report_id=report.report_id,
             claimant_username=user.username,
             ownership_details=ownership_details.strip(),
+            proof_file=proof_file.strip(),
         )
+        claim.claim_id = self.storage.insert_claim(claim)
         report.claims.append(claim)
-        self._next_claim_id += 1
+        report.update_status("PENDING CLAIM")
+        self.storage.update_report_status(report.report_id, report.status)
+        self.storage.insert_notification(
+            report.reporter_username,
+            f"User '{user.username}' submitted Claim #{claim.claim_id} "
+            f"for Report #{report.report_id}.",
+        )
         return claim
 
     def update_report_status(
@@ -151,8 +195,23 @@ class LostAndFoundSystem:
         report_id: int,
         new_status: str,
     ) -> ItemReport:
-        """UC6: Update Report Status (includes Log In)."""
-        self._require_login()
+        """UC6: Update status with role check and remove closed map marker."""
+        user = self._require_login()
         report = self.get_report_details(report_id)
+        if (
+            user.role != "ADMIN"
+            and report.reporter_username != user.username
+        ):
+            raise AuthorizationError(
+                "Only the report creator or an ADMIN can update status."
+            )
         report.update_status(new_status)
+        self.storage.update_report_status(report.report_id, report.status)
+        if report.status == "RESOLVED":
+            self.map_service.remove_marker(report.report_id)
         return report
+
+    def get_my_notifications(self) -> List[Notification]:
+        """Return all notifications for the currently logged-in user."""
+        user = self._require_login()
+        return self.storage.load_notifications(user.username)

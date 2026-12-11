@@ -1,7 +1,9 @@
-"""Domain models for the GVSU Lost and Found System."""
+"""Domain models for the GVSU Lost and Found System (Release 2)."""
 
 from dataclasses import dataclass, field
 from typing import List
+
+VALID_STATUSES = ("OPEN", "PENDING CLAIM", "RESOLVED")
 
 
 class DuplicateClaimError(Exception):
@@ -9,53 +11,45 @@ class DuplicateClaimError(Exception):
 
 
 class AuthenticationError(Exception):
-    """Exception raised when an unauthenticated user attempts a protected task."""
+    """Exception raised when a user is not logged in for a protected task."""
+
+
+class AuthorizationError(Exception):
+    """Exception raised when a user lacks permission for an action."""
 
 
 @dataclass
 class User:
-    """Represents a GVSU User interacting with the Lost and Found System.
-
-    Attributes:
-        username: The GVSU username or email of the user.
-        is_authenticated: Boolean indicating whether the user is logged in.
-    """
+    """Represents a GVSU User interacting with the Lost and Found System."""
 
     username: str
+    role: str = "USER"
     is_authenticated: bool = False
 
 
 @dataclass
 class Claim:
-    """Represents an ownership claim submitted for a found item report.
-
-    Attributes:
-        claim_id: Unique identifier for the claim.
-        report_id: Identifier of the associated found item report.
-        claimant_username: Username of the GVSU User claiming the item.
-        ownership_details: Proof of ownership provided by the claimant.
-    """
+    """Represents an ownership claim submitted for a found item report."""
 
     claim_id: int
     report_id: int
     claimant_username: str
     ownership_details: str
+    proof_file: str = ""
+
+
+@dataclass
+class Notification:
+    """Represents an automated system notification sent to a GVSU User."""
+
+    notification_id: int
+    recipient_username: str
+    message: str
 
 
 @dataclass
 class ItemReport:
-    """Represents a lost or found item report in the system.
-
-    Attributes:
-        report_id: Unique numeric identifier for the report.
-        report_type: Either 'LOST' or 'FOUND'.
-        description: Text description of the item.
-        timestamp: Date and time when the item was lost or found.
-        location: Campus location selected via the Map API.
-        reporter_username: Username of the user who created the report.
-        status: Current report status, either 'OPEN' or 'RESOLVED'.
-        claims: List of Claim objects associated with this report.
-    """
+    """Represents a lost or found item report stored in the system."""
 
     report_id: int
     report_type: str
@@ -64,13 +58,16 @@ class ItemReport:
     location: str
     reporter_username: str
     status: str = "OPEN"
+    coordinates: str = ""
     claims: List[Claim] = field(default_factory=list)
 
     def update_status(self, new_status: str) -> None:
-        """Update the status of the report (e.g., 'OPEN' or 'RESOLVED')."""
+        """Update status to OPEN, PENDING CLAIM, or RESOLVED."""
         normalized = new_status.strip().upper()
-        if normalized not in ("OPEN", "RESOLVED"):
-            raise ValueError("Status must be 'OPEN' or 'RESOLVED'.")
+        if normalized not in VALID_STATUSES:
+            raise ValueError(
+                "Status must be 'OPEN', 'PENDING CLAIM', or 'RESOLVED'."
+            )
         self.status = normalized
 
     def matches_query(
@@ -79,8 +76,8 @@ class ItemReport:
         location: str = "",
         date: str = "",
     ) -> bool:
-        """Return True if this report is OPEN and matches search filters."""
-        if self.status != "OPEN":
+        """Return True if this report is active and matches filters."""
+        if self.status == "RESOLVED":
             return False
         kw_match = (
             not keyword

@@ -33,6 +33,9 @@
             <h2>API Documentation</h2>
                 <ul class="memberlist">
             <li>
+                    <a class="variable" href="#VALID_STATUSES">VALID_STATUSES</a>
+            </li>
+            <li>
                     <a class="class" href="#DuplicateClaimError">DuplicateClaimError</a>
                             <ul class="memberlist">
                 </ul>
@@ -45,6 +48,12 @@
 
             </li>
             <li>
+                    <a class="class" href="#AuthorizationError">AuthorizationError</a>
+                            <ul class="memberlist">
+                </ul>
+
+            </li>
+            <li>
                     <a class="class" href="#User">User</a>
                             <ul class="memberlist">
                         <li>
@@ -52,6 +61,9 @@
                         </li>
                         <li>
                                 <a class="variable" href="#User.username">username</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#User.role">role</a>
                         </li>
                         <li>
                                 <a class="variable" href="#User.is_authenticated">is_authenticated</a>
@@ -76,6 +88,27 @@
                         </li>
                         <li>
                                 <a class="variable" href="#Claim.ownership_details">ownership_details</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Claim.proof_file">proof_file</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#Notification">Notification</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#Notification.__init__">Notification</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Notification.notification_id">notification_id</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Notification.recipient_username">recipient_username</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Notification.message">message</a>
                         </li>
                 </ul>
 
@@ -108,6 +141,9 @@
                                 <a class="variable" href="#ItemReport.status">status</a>
                         </li>
                         <li>
+                                <a class="variable" href="#ItemReport.coordinates">coordinates</a>
+                        </li>
+                        <li>
                                 <a class="variable" href="#ItemReport.claims">claims</a>
                         </li>
                         <li>
@@ -135,114 +171,123 @@
                     <h1 class="modulename">
 models    </h1>
 
-                        <div class="docstring"><p>Domain models for the GVSU Lost and Found System.</p>
+                        <div class="docstring"><p>Domain models for the GVSU Lost and Found System (Release 2).</p>
 </div>
 
                         <input id="mod-models-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 
                         <label class="view-source-button" for="mod-models-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">"""Domain models for the GVSU Lost and Found System."""</span>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">"""Domain models for the GVSU Lost and Found System (Release 2)."""</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
 </span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">DuplicateClaimError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="w">    </span><span class="sd">"""Exception raised when a duplicate claim is submitted for an item."""</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthenticationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="w">    </span><span class="sd">"""Exception raised when an unauthenticated user attempts a protected task."""</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="nd">@dataclass</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">"""Represents a GVSU User interacting with the Lost and Found System.</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">    Attributes:</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">        username: The GVSU username or email of the user.</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">        is_authenticated: Boolean indicating whether the user is logged in.</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">    """</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>    <span class="n">username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>    <span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>
-</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a><span class="nd">@dataclass</span>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a><span class="w">    </span><span class="sd">"""Represents an ownership claim submitted for a found item report.</span>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>
-</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a><span class="sd">    Attributes:</span>
-</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a><span class="sd">        claim_id: Unique identifier for the claim.</span>
-</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="sd">        report_id: Identifier of the associated found item report.</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a><span class="sd">        claimant_username: Username of the GVSU User claiming the item.</span>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a><span class="sd">        ownership_details: Proof of ownership provided by the claimant.</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a><span class="sd">    """</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    <span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>    <span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>    <span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="n">VALID_STATUSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"OPEN"</span><span class="p">,</span> <span class="s2">"PENDING CLAIM"</span><span class="p">,</span> <span class="s2">"RESOLVED"</span><span class="p">)</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">DuplicateClaimError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Exception raised when a duplicate claim is submitted for an item."""</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthenticationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="w">    </span><span class="sd">"""Exception raised when a user is not logged in for a protected task."""</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""Exception raised when a user lacks permission for an action."""</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="nd">@dataclass</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="w">    </span><span class="sd">"""Represents a GVSU User interacting with the Lost and Found System."""</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>    <span class="n">username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"USER"</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>    <span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a><span class="nd">@dataclass</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a><span class="w">    </span><span class="sd">"""Represents an ownership claim submitted for a found item report."""</span>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>    <span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>    <span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>    <span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>    <span class="n">proof_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a><span class="nd">@dataclass</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Notification</span><span class="p">:</span>
+</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a><span class="w">    </span><span class="sd">"""Represents an automated system notification sent to a GVSU User."""</span>
 </span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>
-</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a><span class="nd">@dataclass</span>
-</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a><span class="k">class</span><span class="w"> </span><span class="nc">ItemReport</span><span class="p">:</span>
-</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a><span class="w">    </span><span class="sd">"""Represents a lost or found item report in the system.</span>
+</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>    <span class="n">notification_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a>    <span class="n">recipient_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
 </span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>
-</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a><span class="sd">    Attributes:</span>
-</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a><span class="sd">        report_id: Unique numeric identifier for the report.</span>
-</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a><span class="sd">        report_type: Either 'LOST' or 'FOUND'.</span>
-</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a><span class="sd">        description: Text description of the item.</span>
-</span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a><span class="sd">        timestamp: Date and time when the item was lost or found.</span>
-</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a><span class="sd">        location: Campus location selected via the Map API.</span>
-</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a><span class="sd">        reporter_username: Username of the user who created the report.</span>
-</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a><span class="sd">        status: Current report status, either 'OPEN' or 'RESOLVED'.</span>
-</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a><span class="sd">        claims: List of Claim objects associated with this report.</span>
-</span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a><span class="sd">    """</span>
-</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>
-</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>    <span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a>    <span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a>    <span class="n">location</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-65"><a href="#L-65"><span class="linenos">65</span></a>    <span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="L-66"><a href="#L-66"><span class="linenos">66</span></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"OPEN"</span>
-</span><span id="L-67"><a href="#L-67"><span class="linenos">67</span></a>    <span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-</span><span id="L-68"><a href="#L-68"><span class="linenos">68</span></a>
-</span><span id="L-69"><a href="#L-69"><span class="linenos">69</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-70"><a href="#L-70"><span class="linenos">70</span></a><span class="w">        </span><span class="sd">"""Update the status of the report (e.g., 'OPEN' or 'RESOLVED')."""</span>
-</span><span id="L-71"><a href="#L-71"><span class="linenos">71</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-</span><span id="L-72"><a href="#L-72"><span class="linenos">72</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"OPEN"</span><span class="p">,</span> <span class="s2">"RESOLVED"</span><span class="p">):</span>
-</span><span id="L-73"><a href="#L-73"><span class="linenos">73</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Status must be 'OPEN' or 'RESOLVED'."</span><span class="p">)</span>
-</span><span id="L-74"><a href="#L-74"><span class="linenos">74</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
-</span><span id="L-75"><a href="#L-75"><span class="linenos">75</span></a>
-</span><span id="L-76"><a href="#L-76"><span class="linenos">76</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
-</span><span id="L-77"><a href="#L-77"><span class="linenos">77</span></a>        <span class="bp">self</span><span class="p">,</span>
-</span><span id="L-78"><a href="#L-78"><span class="linenos">78</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="L-79"><a href="#L-79"><span class="linenos">79</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="L-80"><a href="#L-80"><span class="linenos">80</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="L-81"><a href="#L-81"><span class="linenos">81</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="L-82"><a href="#L-82"><span class="linenos">82</span></a><span class="w">        </span><span class="sd">"""Return True if this report is OPEN and matches search filters."""</span>
-</span><span id="L-83"><a href="#L-83"><span class="linenos">83</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"OPEN"</span><span class="p">:</span>
-</span><span id="L-84"><a href="#L-84"><span class="linenos">84</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="L-85"><a href="#L-85"><span class="linenos">85</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="L-86"><a href="#L-86"><span class="linenos">86</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
-</span><span id="L-87"><a href="#L-87"><span class="linenos">87</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="L-88"><a href="#L-88"><span class="linenos">88</span></a>        <span class="p">)</span>
-</span><span id="L-89"><a href="#L-89"><span class="linenos">89</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="L-90"><a href="#L-90"><span class="linenos">90</span></a>            <span class="ow">not</span> <span class="n">location</span>
-</span><span id="L-91"><a href="#L-91"><span class="linenos">91</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="L-92"><a href="#L-92"><span class="linenos">92</span></a>        <span class="p">)</span>
-</span><span id="L-93"><a href="#L-93"><span class="linenos">93</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="L-94"><a href="#L-94"><span class="linenos">94</span></a>            <span class="ow">not</span> <span class="n">date</span>
-</span><span id="L-95"><a href="#L-95"><span class="linenos">95</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="L-96"><a href="#L-96"><span class="linenos">96</span></a>        <span class="p">)</span>
-</span><span id="L-97"><a href="#L-97"><span class="linenos">97</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
+</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a>
+</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a><span class="nd">@dataclass</span>
+</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a><span class="k">class</span><span class="w"> </span><span class="nc">ItemReport</span><span class="p">:</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a><span class="w">    </span><span class="sd">"""Represents a lost or found item report stored in the system."""</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a>    <span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a>    <span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>    <span class="n">location</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>    <span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"OPEN"</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>    <span class="n">coordinates</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>    <span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a>
+</span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-65"><a href="#L-65"><span class="linenos">65</span></a><span class="w">        </span><span class="sd">"""Update status to OPEN, PENDING CLAIM, or RESOLVED."""</span>
+</span><span id="L-66"><a href="#L-66"><span class="linenos">66</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+</span><span id="L-67"><a href="#L-67"><span class="linenos">67</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_STATUSES</span><span class="p">:</span>
+</span><span id="L-68"><a href="#L-68"><span class="linenos">68</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="L-69"><a href="#L-69"><span class="linenos">69</span></a>                <span class="s2">"Status must be 'OPEN', 'PENDING CLAIM', or 'RESOLVED'."</span>
+</span><span id="L-70"><a href="#L-70"><span class="linenos">70</span></a>            <span class="p">)</span>
+</span><span id="L-71"><a href="#L-71"><span class="linenos">71</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
+</span><span id="L-72"><a href="#L-72"><span class="linenos">72</span></a>
+</span><span id="L-73"><a href="#L-73"><span class="linenos">73</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
+</span><span id="L-74"><a href="#L-74"><span class="linenos">74</span></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="L-75"><a href="#L-75"><span class="linenos">75</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="L-76"><a href="#L-76"><span class="linenos">76</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="L-77"><a href="#L-77"><span class="linenos">77</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="L-78"><a href="#L-78"><span class="linenos">78</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="L-79"><a href="#L-79"><span class="linenos">79</span></a><span class="w">        </span><span class="sd">"""Return True if this report is active and matches filters."""</span>
+</span><span id="L-80"><a href="#L-80"><span class="linenos">80</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="L-81"><a href="#L-81"><span class="linenos">81</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="L-82"><a href="#L-82"><span class="linenos">82</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-83"><a href="#L-83"><span class="linenos">83</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
+</span><span id="L-84"><a href="#L-84"><span class="linenos">84</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-85"><a href="#L-85"><span class="linenos">85</span></a>        <span class="p">)</span>
+</span><span id="L-86"><a href="#L-86"><span class="linenos">86</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-87"><a href="#L-87"><span class="linenos">87</span></a>            <span class="ow">not</span> <span class="n">location</span>
+</span><span id="L-88"><a href="#L-88"><span class="linenos">88</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-89"><a href="#L-89"><span class="linenos">89</span></a>        <span class="p">)</span>
+</span><span id="L-90"><a href="#L-90"><span class="linenos">90</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-91"><a href="#L-91"><span class="linenos">91</span></a>            <span class="ow">not</span> <span class="n">date</span>
+</span><span id="L-92"><a href="#L-92"><span class="linenos">92</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-93"><a href="#L-93"><span class="linenos">93</span></a>        <span class="p">)</span>
+</span><span id="L-94"><a href="#L-94"><span class="linenos">94</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
 </span></pre></div>
 
 
             </section>
+                <section id="VALID_STATUSES">
+                    <div class="attr variable">
+            <span class="name">VALID_STATUSES</span>        =
+<span class="default_value">(&#39;OPEN&#39;, &#39;PENDING CLAIM&#39;, &#39;RESOLVED&#39;)</span>
+
+        
+    </div>
+    <a class="headerlink" href="#VALID_STATUSES"></a>
+    
+    
+
+                </section>
                 <section id="DuplicateClaimError">
                             <input id="DuplicateClaimError-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 <div class="attr class">
@@ -254,8 +299,8 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#DuplicateClaimError"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="DuplicateClaimError-8"><a href="#DuplicateClaimError-8"><span class="linenos">8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">DuplicateClaimError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-</span><span id="DuplicateClaimError-9"><a href="#DuplicateClaimError-9"><span class="linenos">9</span></a><span class="w">    </span><span class="sd">"""Exception raised when a duplicate claim is submitted for an item."""</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="DuplicateClaimError-10"><a href="#DuplicateClaimError-10"><span class="linenos">10</span></a><span class="k">class</span><span class="w"> </span><span class="nc">DuplicateClaimError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="DuplicateClaimError-11"><a href="#DuplicateClaimError-11"><span class="linenos">11</span></a><span class="w">    </span><span class="sd">"""Exception raised when a duplicate claim is submitted for an item."""</span>
 </span></pre></div>
 
 
@@ -275,12 +320,33 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#AuthenticationError"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="AuthenticationError-12"><a href="#AuthenticationError-12"><span class="linenos">12</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthenticationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-</span><span id="AuthenticationError-13"><a href="#AuthenticationError-13"><span class="linenos">13</span></a><span class="w">    </span><span class="sd">"""Exception raised when an unauthenticated user attempts a protected task."""</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="AuthenticationError-14"><a href="#AuthenticationError-14"><span class="linenos">14</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthenticationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="AuthenticationError-15"><a href="#AuthenticationError-15"><span class="linenos">15</span></a><span class="w">    </span><span class="sd">"""Exception raised when a user is not logged in for a protected task."""</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Exception raised when an unauthenticated user attempts a protected task.</p>
+            <div class="docstring"><p>Exception raised when a user is not logged in for a protected task.</p>
+</div>
+
+
+                </section>
+                <section id="AuthorizationError">
+                            <input id="AuthorizationError-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">AuthorizationError</span><wbr>(<span class="base">builtins.Exception</span>):
+
+                <label class="view-source-button" for="AuthorizationError-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#AuthorizationError"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="AuthorizationError-18"><a href="#AuthorizationError-18"><span class="linenos">18</span></a><span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="AuthorizationError-19"><a href="#AuthorizationError-19"><span class="linenos">19</span></a><span class="w">    </span><span class="sd">"""Exception raised when a user lacks permission for an action."""</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Exception raised when a user lacks permission for an action.</p>
 </div>
 
 
@@ -297,32 +363,24 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#User"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="User-16"><a href="#User-16"><span class="linenos">16</span></a><span class="nd">@dataclass</span>
-</span><span id="User-17"><a href="#User-17"><span class="linenos">17</span></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-</span><span id="User-18"><a href="#User-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""Represents a GVSU User interacting with the Lost and Found System.</span>
-</span><span id="User-19"><a href="#User-19"><span class="linenos">19</span></a>
-</span><span id="User-20"><a href="#User-20"><span class="linenos">20</span></a><span class="sd">    Attributes:</span>
-</span><span id="User-21"><a href="#User-21"><span class="linenos">21</span></a><span class="sd">        username: The GVSU username or email of the user.</span>
-</span><span id="User-22"><a href="#User-22"><span class="linenos">22</span></a><span class="sd">        is_authenticated: Boolean indicating whether the user is logged in.</span>
-</span><span id="User-23"><a href="#User-23"><span class="linenos">23</span></a><span class="sd">    """</span>
-</span><span id="User-24"><a href="#User-24"><span class="linenos">24</span></a>
-</span><span id="User-25"><a href="#User-25"><span class="linenos">25</span></a>    <span class="n">username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="User-26"><a href="#User-26"><span class="linenos">26</span></a>    <span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="User-22"><a href="#User-22"><span class="linenos">22</span></a><span class="nd">@dataclass</span>
+</span><span id="User-23"><a href="#User-23"><span class="linenos">23</span></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+</span><span id="User-24"><a href="#User-24"><span class="linenos">24</span></a><span class="w">    </span><span class="sd">"""Represents a GVSU User interacting with the Lost and Found System."""</span>
+</span><span id="User-25"><a href="#User-25"><span class="linenos">25</span></a>
+</span><span id="User-26"><a href="#User-26"><span class="linenos">26</span></a>    <span class="n">username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="User-27"><a href="#User-27"><span class="linenos">27</span></a>    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"USER"</span>
+</span><span id="User-28"><a href="#User-28"><span class="linenos">28</span></a>    <span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Represents a GVSU User interacting with the Lost and Found System.</p>
-
-<p>Attributes:
-    username: The GVSU username or email of the user.
-    is_authenticated: Boolean indicating whether the user is logged in.</p>
 </div>
 
 
                             <div id="User.__init__" class="classattr">
                                 <div class="attr function">
             
-        <span class="name">User</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">username</span><span class="p">:</span> <span class="nb">str</span>, </span><span class="param"><span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>)</span>
+        <span class="name">User</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">username</span><span class="p">:</span> <span class="nb">str</span>, </span><span class="param"><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'USER'</span>, </span><span class="param"><span class="n">is_authenticated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>)</span>
 
         
     </div>
@@ -338,6 +396,18 @@ models    </h1>
         
     </div>
     <a class="headerlink" href="#User.username"></a>
+    
+    
+
+                            </div>
+                            <div id="User.role" class="classattr">
+                                <div class="attr variable">
+            <span class="name">role</span><span class="annotation">: str</span>        =
+<span class="default_value">&#39;USER&#39;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#User.role"></a>
     
     
 
@@ -367,38 +437,26 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#Claim"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Claim-29"><a href="#Claim-29"><span class="linenos">29</span></a><span class="nd">@dataclass</span>
-</span><span id="Claim-30"><a href="#Claim-30"><span class="linenos">30</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
-</span><span id="Claim-31"><a href="#Claim-31"><span class="linenos">31</span></a><span class="w">    </span><span class="sd">"""Represents an ownership claim submitted for a found item report.</span>
-</span><span id="Claim-32"><a href="#Claim-32"><span class="linenos">32</span></a>
-</span><span id="Claim-33"><a href="#Claim-33"><span class="linenos">33</span></a><span class="sd">    Attributes:</span>
-</span><span id="Claim-34"><a href="#Claim-34"><span class="linenos">34</span></a><span class="sd">        claim_id: Unique identifier for the claim.</span>
-</span><span id="Claim-35"><a href="#Claim-35"><span class="linenos">35</span></a><span class="sd">        report_id: Identifier of the associated found item report.</span>
-</span><span id="Claim-36"><a href="#Claim-36"><span class="linenos">36</span></a><span class="sd">        claimant_username: Username of the GVSU User claiming the item.</span>
-</span><span id="Claim-37"><a href="#Claim-37"><span class="linenos">37</span></a><span class="sd">        ownership_details: Proof of ownership provided by the claimant.</span>
-</span><span id="Claim-38"><a href="#Claim-38"><span class="linenos">38</span></a><span class="sd">    """</span>
-</span><span id="Claim-39"><a href="#Claim-39"><span class="linenos">39</span></a>
-</span><span id="Claim-40"><a href="#Claim-40"><span class="linenos">40</span></a>    <span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="Claim-41"><a href="#Claim-41"><span class="linenos">41</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="Claim-42"><a href="#Claim-42"><span class="linenos">42</span></a>    <span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="Claim-43"><a href="#Claim-43"><span class="linenos">43</span></a>    <span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Claim-31"><a href="#Claim-31"><span class="linenos">31</span></a><span class="nd">@dataclass</span>
+</span><span id="Claim-32"><a href="#Claim-32"><span class="linenos">32</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
+</span><span id="Claim-33"><a href="#Claim-33"><span class="linenos">33</span></a><span class="w">    </span><span class="sd">"""Represents an ownership claim submitted for a found item report."""</span>
+</span><span id="Claim-34"><a href="#Claim-34"><span class="linenos">34</span></a>
+</span><span id="Claim-35"><a href="#Claim-35"><span class="linenos">35</span></a>    <span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="Claim-36"><a href="#Claim-36"><span class="linenos">36</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="Claim-37"><a href="#Claim-37"><span class="linenos">37</span></a>    <span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Claim-38"><a href="#Claim-38"><span class="linenos">38</span></a>    <span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Claim-39"><a href="#Claim-39"><span class="linenos">39</span></a>    <span class="n">proof_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Represents an ownership claim submitted for a found item report.</p>
-
-<p>Attributes:
-    claim_id: Unique identifier for the claim.
-    report_id: Identifier of the associated found item report.
-    claimant_username: Username of the GVSU User claiming the item.
-    ownership_details: Proof of ownership provided by the claimant.</p>
 </div>
 
 
                             <div id="Claim.__init__" class="classattr">
                                 <div class="attr function">
             
-        <span class="name">Claim</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span></span>)</span>
+        <span class="name">Claim</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">claim_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">claimant_username</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">ownership_details</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">proof_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span></span>)</span>
 
         
     </div>
@@ -451,6 +509,90 @@ models    </h1>
     
 
                             </div>
+                            <div id="Claim.proof_file" class="classattr">
+                                <div class="attr variable">
+            <span class="name">proof_file</span><span class="annotation">: str</span>        =
+<span class="default_value">&#39;&#39;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Claim.proof_file"></a>
+    
+    
+
+                            </div>
+                </section>
+                <section id="Notification">
+                            <input id="Notification-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+                    <div class="decorator decorator-dataclass">@dataclass</div>
+
+    <span class="def">class</span>
+    <span class="name">Notification</span>:
+
+                <label class="view-source-button" for="Notification-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Notification"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Notification-42"><a href="#Notification-42"><span class="linenos">42</span></a><span class="nd">@dataclass</span>
+</span><span id="Notification-43"><a href="#Notification-43"><span class="linenos">43</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Notification</span><span class="p">:</span>
+</span><span id="Notification-44"><a href="#Notification-44"><span class="linenos">44</span></a><span class="w">    </span><span class="sd">"""Represents an automated system notification sent to a GVSU User."""</span>
+</span><span id="Notification-45"><a href="#Notification-45"><span class="linenos">45</span></a>
+</span><span id="Notification-46"><a href="#Notification-46"><span class="linenos">46</span></a>    <span class="n">notification_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="Notification-47"><a href="#Notification-47"><span class="linenos">47</span></a>    <span class="n">recipient_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Notification-48"><a href="#Notification-48"><span class="linenos">48</span></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Represents an automated system notification sent to a GVSU User.</p>
+</div>
+
+
+                            <div id="Notification.__init__" class="classattr">
+                                <div class="attr function">
+            
+        <span class="name">Notification</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">notification_id</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">recipient_username</span><span class="p">:</span> <span class="nb">str</span>, </span><span class="param"><span class="n">message</span><span class="p">:</span> <span class="nb">str</span></span>)</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Notification.__init__"></a>
+    
+    
+
+                            </div>
+                            <div id="Notification.notification_id" class="classattr">
+                                <div class="attr variable">
+            <span class="name">notification_id</span><span class="annotation">: int</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Notification.notification_id"></a>
+    
+    
+
+                            </div>
+                            <div id="Notification.recipient_username" class="classattr">
+                                <div class="attr variable">
+            <span class="name">recipient_username</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Notification.recipient_username"></a>
+    
+    
+
+                            </div>
+                            <div id="Notification.message" class="classattr">
+                                <div class="attr variable">
+            <span class="name">message</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Notification.message"></a>
+    
+    
+
+                            </div>
                 </section>
                 <section id="ItemReport">
                             <input id="ItemReport-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
@@ -464,80 +606,62 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#ItemReport"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport-46"><a href="#ItemReport-46"><span class="linenos">46</span></a><span class="nd">@dataclass</span>
-</span><span id="ItemReport-47"><a href="#ItemReport-47"><span class="linenos">47</span></a><span class="k">class</span><span class="w"> </span><span class="nc">ItemReport</span><span class="p">:</span>
-</span><span id="ItemReport-48"><a href="#ItemReport-48"><span class="linenos">48</span></a><span class="w">    </span><span class="sd">"""Represents a lost or found item report in the system.</span>
-</span><span id="ItemReport-49"><a href="#ItemReport-49"><span class="linenos">49</span></a>
-</span><span id="ItemReport-50"><a href="#ItemReport-50"><span class="linenos">50</span></a><span class="sd">    Attributes:</span>
-</span><span id="ItemReport-51"><a href="#ItemReport-51"><span class="linenos">51</span></a><span class="sd">        report_id: Unique numeric identifier for the report.</span>
-</span><span id="ItemReport-52"><a href="#ItemReport-52"><span class="linenos">52</span></a><span class="sd">        report_type: Either 'LOST' or 'FOUND'.</span>
-</span><span id="ItemReport-53"><a href="#ItemReport-53"><span class="linenos">53</span></a><span class="sd">        description: Text description of the item.</span>
-</span><span id="ItemReport-54"><a href="#ItemReport-54"><span class="linenos">54</span></a><span class="sd">        timestamp: Date and time when the item was lost or found.</span>
-</span><span id="ItemReport-55"><a href="#ItemReport-55"><span class="linenos">55</span></a><span class="sd">        location: Campus location selected via the Map API.</span>
-</span><span id="ItemReport-56"><a href="#ItemReport-56"><span class="linenos">56</span></a><span class="sd">        reporter_username: Username of the user who created the report.</span>
-</span><span id="ItemReport-57"><a href="#ItemReport-57"><span class="linenos">57</span></a><span class="sd">        status: Current report status, either 'OPEN' or 'RESOLVED'.</span>
-</span><span id="ItemReport-58"><a href="#ItemReport-58"><span class="linenos">58</span></a><span class="sd">        claims: List of Claim objects associated with this report.</span>
-</span><span id="ItemReport-59"><a href="#ItemReport-59"><span class="linenos">59</span></a><span class="sd">    """</span>
-</span><span id="ItemReport-60"><a href="#ItemReport-60"><span class="linenos">60</span></a>
-</span><span id="ItemReport-61"><a href="#ItemReport-61"><span class="linenos">61</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="ItemReport-62"><a href="#ItemReport-62"><span class="linenos">62</span></a>    <span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="ItemReport-63"><a href="#ItemReport-63"><span class="linenos">63</span></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="ItemReport-64"><a href="#ItemReport-64"><span class="linenos">64</span></a>    <span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="ItemReport-65"><a href="#ItemReport-65"><span class="linenos">65</span></a>    <span class="n">location</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="ItemReport-66"><a href="#ItemReport-66"><span class="linenos">66</span></a>    <span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>
-</span><span id="ItemReport-67"><a href="#ItemReport-67"><span class="linenos">67</span></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"OPEN"</span>
-</span><span id="ItemReport-68"><a href="#ItemReport-68"><span class="linenos">68</span></a>    <span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-</span><span id="ItemReport-69"><a href="#ItemReport-69"><span class="linenos">69</span></a>
-</span><span id="ItemReport-70"><a href="#ItemReport-70"><span class="linenos">70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="ItemReport-71"><a href="#ItemReport-71"><span class="linenos">71</span></a><span class="w">        </span><span class="sd">"""Update the status of the report (e.g., 'OPEN' or 'RESOLVED')."""</span>
-</span><span id="ItemReport-72"><a href="#ItemReport-72"><span class="linenos">72</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-</span><span id="ItemReport-73"><a href="#ItemReport-73"><span class="linenos">73</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"OPEN"</span><span class="p">,</span> <span class="s2">"RESOLVED"</span><span class="p">):</span>
-</span><span id="ItemReport-74"><a href="#ItemReport-74"><span class="linenos">74</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Status must be 'OPEN' or 'RESOLVED'."</span><span class="p">)</span>
-</span><span id="ItemReport-75"><a href="#ItemReport-75"><span class="linenos">75</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
-</span><span id="ItemReport-76"><a href="#ItemReport-76"><span class="linenos">76</span></a>
-</span><span id="ItemReport-77"><a href="#ItemReport-77"><span class="linenos">77</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
-</span><span id="ItemReport-78"><a href="#ItemReport-78"><span class="linenos">78</span></a>        <span class="bp">self</span><span class="p">,</span>
-</span><span id="ItemReport-79"><a href="#ItemReport-79"><span class="linenos">79</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport-80"><a href="#ItemReport-80"><span class="linenos">80</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport-81"><a href="#ItemReport-81"><span class="linenos">81</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport-82"><a href="#ItemReport-82"><span class="linenos">82</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="ItemReport-83"><a href="#ItemReport-83"><span class="linenos">83</span></a><span class="w">        </span><span class="sd">"""Return True if this report is OPEN and matches search filters."""</span>
-</span><span id="ItemReport-84"><a href="#ItemReport-84"><span class="linenos">84</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"OPEN"</span><span class="p">:</span>
-</span><span id="ItemReport-85"><a href="#ItemReport-85"><span class="linenos">85</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="ItemReport-86"><a href="#ItemReport-86"><span class="linenos">86</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport-87"><a href="#ItemReport-87"><span class="linenos">87</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
-</span><span id="ItemReport-88"><a href="#ItemReport-88"><span class="linenos">88</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport-89"><a href="#ItemReport-89"><span class="linenos">89</span></a>        <span class="p">)</span>
-</span><span id="ItemReport-90"><a href="#ItemReport-90"><span class="linenos">90</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport-91"><a href="#ItemReport-91"><span class="linenos">91</span></a>            <span class="ow">not</span> <span class="n">location</span>
-</span><span id="ItemReport-92"><a href="#ItemReport-92"><span class="linenos">92</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport-93"><a href="#ItemReport-93"><span class="linenos">93</span></a>        <span class="p">)</span>
-</span><span id="ItemReport-94"><a href="#ItemReport-94"><span class="linenos">94</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport-95"><a href="#ItemReport-95"><span class="linenos">95</span></a>            <span class="ow">not</span> <span class="n">date</span>
-</span><span id="ItemReport-96"><a href="#ItemReport-96"><span class="linenos">96</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport-97"><a href="#ItemReport-97"><span class="linenos">97</span></a>        <span class="p">)</span>
-</span><span id="ItemReport-98"><a href="#ItemReport-98"><span class="linenos">98</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport-51"><a href="#ItemReport-51"><span class="linenos">51</span></a><span class="nd">@dataclass</span>
+</span><span id="ItemReport-52"><a href="#ItemReport-52"><span class="linenos">52</span></a><span class="k">class</span><span class="w"> </span><span class="nc">ItemReport</span><span class="p">:</span>
+</span><span id="ItemReport-53"><a href="#ItemReport-53"><span class="linenos">53</span></a><span class="w">    </span><span class="sd">"""Represents a lost or found item report stored in the system."""</span>
+</span><span id="ItemReport-54"><a href="#ItemReport-54"><span class="linenos">54</span></a>
+</span><span id="ItemReport-55"><a href="#ItemReport-55"><span class="linenos">55</span></a>    <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="ItemReport-56"><a href="#ItemReport-56"><span class="linenos">56</span></a>    <span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="ItemReport-57"><a href="#ItemReport-57"><span class="linenos">57</span></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="ItemReport-58"><a href="#ItemReport-58"><span class="linenos">58</span></a>    <span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="ItemReport-59"><a href="#ItemReport-59"><span class="linenos">59</span></a>    <span class="n">location</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="ItemReport-60"><a href="#ItemReport-60"><span class="linenos">60</span></a>    <span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="ItemReport-61"><a href="#ItemReport-61"><span class="linenos">61</span></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"OPEN"</span>
+</span><span id="ItemReport-62"><a href="#ItemReport-62"><span class="linenos">62</span></a>    <span class="n">coordinates</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="ItemReport-63"><a href="#ItemReport-63"><span class="linenos">63</span></a>    <span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+</span><span id="ItemReport-64"><a href="#ItemReport-64"><span class="linenos">64</span></a>
+</span><span id="ItemReport-65"><a href="#ItemReport-65"><span class="linenos">65</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ItemReport-66"><a href="#ItemReport-66"><span class="linenos">66</span></a><span class="w">        </span><span class="sd">"""Update status to OPEN, PENDING CLAIM, or RESOLVED."""</span>
+</span><span id="ItemReport-67"><a href="#ItemReport-67"><span class="linenos">67</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+</span><span id="ItemReport-68"><a href="#ItemReport-68"><span class="linenos">68</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_STATUSES</span><span class="p">:</span>
+</span><span id="ItemReport-69"><a href="#ItemReport-69"><span class="linenos">69</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="ItemReport-70"><a href="#ItemReport-70"><span class="linenos">70</span></a>                <span class="s2">"Status must be 'OPEN', 'PENDING CLAIM', or 'RESOLVED'."</span>
+</span><span id="ItemReport-71"><a href="#ItemReport-71"><span class="linenos">71</span></a>            <span class="p">)</span>
+</span><span id="ItemReport-72"><a href="#ItemReport-72"><span class="linenos">72</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
+</span><span id="ItemReport-73"><a href="#ItemReport-73"><span class="linenos">73</span></a>
+</span><span id="ItemReport-74"><a href="#ItemReport-74"><span class="linenos">74</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
+</span><span id="ItemReport-75"><a href="#ItemReport-75"><span class="linenos">75</span></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="ItemReport-76"><a href="#ItemReport-76"><span class="linenos">76</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport-77"><a href="#ItemReport-77"><span class="linenos">77</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport-78"><a href="#ItemReport-78"><span class="linenos">78</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport-79"><a href="#ItemReport-79"><span class="linenos">79</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="ItemReport-80"><a href="#ItemReport-80"><span class="linenos">80</span></a><span class="w">        </span><span class="sd">"""Return True if this report is active and matches filters."""</span>
+</span><span id="ItemReport-81"><a href="#ItemReport-81"><span class="linenos">81</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="ItemReport-82"><a href="#ItemReport-82"><span class="linenos">82</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="ItemReport-83"><a href="#ItemReport-83"><span class="linenos">83</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport-84"><a href="#ItemReport-84"><span class="linenos">84</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
+</span><span id="ItemReport-85"><a href="#ItemReport-85"><span class="linenos">85</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport-86"><a href="#ItemReport-86"><span class="linenos">86</span></a>        <span class="p">)</span>
+</span><span id="ItemReport-87"><a href="#ItemReport-87"><span class="linenos">87</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport-88"><a href="#ItemReport-88"><span class="linenos">88</span></a>            <span class="ow">not</span> <span class="n">location</span>
+</span><span id="ItemReport-89"><a href="#ItemReport-89"><span class="linenos">89</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport-90"><a href="#ItemReport-90"><span class="linenos">90</span></a>        <span class="p">)</span>
+</span><span id="ItemReport-91"><a href="#ItemReport-91"><span class="linenos">91</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport-92"><a href="#ItemReport-92"><span class="linenos">92</span></a>            <span class="ow">not</span> <span class="n">date</span>
+</span><span id="ItemReport-93"><a href="#ItemReport-93"><span class="linenos">93</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport-94"><a href="#ItemReport-94"><span class="linenos">94</span></a>        <span class="p">)</span>
+</span><span id="ItemReport-95"><a href="#ItemReport-95"><span class="linenos">95</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Represents a lost or found item report in the system.</p>
-
-<p>Attributes:
-    report_id: Unique numeric identifier for the report.
-    report_type: Either 'LOST' or 'FOUND'.
-    description: Text description of the item.
-    timestamp: Date and time when the item was lost or found.
-    location: Campus location selected via the Map API.
-    reporter_username: Username of the user who created the report.
-    status: Current report status, either 'OPEN' or 'RESOLVED'.
-    claims: List of Claim objects associated with this report.</p>
+            <div class="docstring"><p>Represents a lost or found item report stored in the system.</p>
 </div>
 
 
                             <div id="ItemReport.__init__" class="classattr">
                                 <div class="attr function">
             
-        <span class="name">ItemReport</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">description</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">location</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'OPEN'</span>,</span><span class="param">	<span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n"><a href="#Claim">Claim</a></span><span class="p">]</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">factory</span><span class="o">&gt;</span></span>)</span>
+        <span class="name">ItemReport</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">report_type</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">description</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">timestamp</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">location</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">reporter_username</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'OPEN'</span>,</span><span class="param">	<span class="n">coordinates</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>,</span><span class="param">	<span class="n">claims</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n"><a href="#Claim">Claim</a></span><span class="p">]</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">factory</span><span class="o">&gt;</span></span>)</span>
 
         
     </div>
@@ -624,6 +748,18 @@ models    </h1>
     
 
                             </div>
+                            <div id="ItemReport.coordinates" class="classattr">
+                                <div class="attr variable">
+            <span class="name">coordinates</span><span class="annotation">: str</span>        =
+<span class="default_value">&#39;&#39;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ItemReport.coordinates"></a>
+    
+    
+
+                            </div>
                             <div id="ItemReport.claims" class="classattr">
                                 <div class="attr variable">
             <span class="name">claims</span><span class="annotation">: List[<a href="#Claim">Claim</a>]</span>
@@ -646,16 +782,18 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#ItemReport.update_status"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport.update_status-70"><a href="#ItemReport.update_status-70"><span class="linenos">70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="ItemReport.update_status-71"><a href="#ItemReport.update_status-71"><span class="linenos">71</span></a><span class="w">        </span><span class="sd">"""Update the status of the report (e.g., 'OPEN' or 'RESOLVED')."""</span>
-</span><span id="ItemReport.update_status-72"><a href="#ItemReport.update_status-72"><span class="linenos">72</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-</span><span id="ItemReport.update_status-73"><a href="#ItemReport.update_status-73"><span class="linenos">73</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"OPEN"</span><span class="p">,</span> <span class="s2">"RESOLVED"</span><span class="p">):</span>
-</span><span id="ItemReport.update_status-74"><a href="#ItemReport.update_status-74"><span class="linenos">74</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Status must be 'OPEN' or 'RESOLVED'."</span><span class="p">)</span>
-</span><span id="ItemReport.update_status-75"><a href="#ItemReport.update_status-75"><span class="linenos">75</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport.update_status-65"><a href="#ItemReport.update_status-65"><span class="linenos">65</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ItemReport.update_status-66"><a href="#ItemReport.update_status-66"><span class="linenos">66</span></a><span class="w">        </span><span class="sd">"""Update status to OPEN, PENDING CLAIM, or RESOLVED."""</span>
+</span><span id="ItemReport.update_status-67"><a href="#ItemReport.update_status-67"><span class="linenos">67</span></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">new_status</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+</span><span id="ItemReport.update_status-68"><a href="#ItemReport.update_status-68"><span class="linenos">68</span></a>        <span class="k">if</span> <span class="n">normalized</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_STATUSES</span><span class="p">:</span>
+</span><span id="ItemReport.update_status-69"><a href="#ItemReport.update_status-69"><span class="linenos">69</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="ItemReport.update_status-70"><a href="#ItemReport.update_status-70"><span class="linenos">70</span></a>                <span class="s2">"Status must be 'OPEN', 'PENDING CLAIM', or 'RESOLVED'."</span>
+</span><span id="ItemReport.update_status-71"><a href="#ItemReport.update_status-71"><span class="linenos">71</span></a>            <span class="p">)</span>
+</span><span id="ItemReport.update_status-72"><a href="#ItemReport.update_status-72"><span class="linenos">72</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">normalized</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Update the status of the report (e.g., 'OPEN' or 'RESOLVED').</p>
+            <div class="docstring"><p>Update status to OPEN, PENDING CLAIM, or RESOLVED.</p>
 </div>
 
 
@@ -671,32 +809,32 @@ models    </h1>
 
     </div>
     <a class="headerlink" href="#ItemReport.matches_query"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport.matches_query-77"><a href="#ItemReport.matches_query-77"><span class="linenos">77</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
-</span><span id="ItemReport.matches_query-78"><a href="#ItemReport.matches_query-78"><span class="linenos">78</span></a>        <span class="bp">self</span><span class="p">,</span>
-</span><span id="ItemReport.matches_query-79"><a href="#ItemReport.matches_query-79"><span class="linenos">79</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport.matches_query-80"><a href="#ItemReport.matches_query-80"><span class="linenos">80</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport.matches_query-81"><a href="#ItemReport.matches_query-81"><span class="linenos">81</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="ItemReport.matches_query-82"><a href="#ItemReport.matches_query-82"><span class="linenos">82</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="ItemReport.matches_query-83"><a href="#ItemReport.matches_query-83"><span class="linenos">83</span></a><span class="w">        </span><span class="sd">"""Return True if this report is OPEN and matches search filters."""</span>
-</span><span id="ItemReport.matches_query-84"><a href="#ItemReport.matches_query-84"><span class="linenos">84</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"OPEN"</span><span class="p">:</span>
-</span><span id="ItemReport.matches_query-85"><a href="#ItemReport.matches_query-85"><span class="linenos">85</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="ItemReport.matches_query-86"><a href="#ItemReport.matches_query-86"><span class="linenos">86</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport.matches_query-87"><a href="#ItemReport.matches_query-87"><span class="linenos">87</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
-</span><span id="ItemReport.matches_query-88"><a href="#ItemReport.matches_query-88"><span class="linenos">88</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport.matches_query-89"><a href="#ItemReport.matches_query-89"><span class="linenos">89</span></a>        <span class="p">)</span>
-</span><span id="ItemReport.matches_query-90"><a href="#ItemReport.matches_query-90"><span class="linenos">90</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport.matches_query-91"><a href="#ItemReport.matches_query-91"><span class="linenos">91</span></a>            <span class="ow">not</span> <span class="n">location</span>
-</span><span id="ItemReport.matches_query-92"><a href="#ItemReport.matches_query-92"><span class="linenos">92</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport.matches_query-93"><a href="#ItemReport.matches_query-93"><span class="linenos">93</span></a>        <span class="p">)</span>
-</span><span id="ItemReport.matches_query-94"><a href="#ItemReport.matches_query-94"><span class="linenos">94</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="ItemReport.matches_query-95"><a href="#ItemReport.matches_query-95"><span class="linenos">95</span></a>            <span class="ow">not</span> <span class="n">date</span>
-</span><span id="ItemReport.matches_query-96"><a href="#ItemReport.matches_query-96"><span class="linenos">96</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-</span><span id="ItemReport.matches_query-97"><a href="#ItemReport.matches_query-97"><span class="linenos">97</span></a>        <span class="p">)</span>
-</span><span id="ItemReport.matches_query-98"><a href="#ItemReport.matches_query-98"><span class="linenos">98</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ItemReport.matches_query-74"><a href="#ItemReport.matches_query-74"><span class="linenos">74</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">matches_query</span><span class="p">(</span>
+</span><span id="ItemReport.matches_query-75"><a href="#ItemReport.matches_query-75"><span class="linenos">75</span></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="ItemReport.matches_query-76"><a href="#ItemReport.matches_query-76"><span class="linenos">76</span></a>        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport.matches_query-77"><a href="#ItemReport.matches_query-77"><span class="linenos">77</span></a>        <span class="n">location</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport.matches_query-78"><a href="#ItemReport.matches_query-78"><span class="linenos">78</span></a>        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="ItemReport.matches_query-79"><a href="#ItemReport.matches_query-79"><span class="linenos">79</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="ItemReport.matches_query-80"><a href="#ItemReport.matches_query-80"><span class="linenos">80</span></a><span class="w">        </span><span class="sd">"""Return True if this report is active and matches filters."""</span>
+</span><span id="ItemReport.matches_query-81"><a href="#ItemReport.matches_query-81"><span class="linenos">81</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="ItemReport.matches_query-82"><a href="#ItemReport.matches_query-82"><span class="linenos">82</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="ItemReport.matches_query-83"><a href="#ItemReport.matches_query-83"><span class="linenos">83</span></a>        <span class="n">kw_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport.matches_query-84"><a href="#ItemReport.matches_query-84"><span class="linenos">84</span></a>            <span class="ow">not</span> <span class="n">keyword</span>
+</span><span id="ItemReport.matches_query-85"><a href="#ItemReport.matches_query-85"><span class="linenos">85</span></a>            <span class="ow">or</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport.matches_query-86"><a href="#ItemReport.matches_query-86"><span class="linenos">86</span></a>        <span class="p">)</span>
+</span><span id="ItemReport.matches_query-87"><a href="#ItemReport.matches_query-87"><span class="linenos">87</span></a>        <span class="n">loc_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport.matches_query-88"><a href="#ItemReport.matches_query-88"><span class="linenos">88</span></a>            <span class="ow">not</span> <span class="n">location</span>
+</span><span id="ItemReport.matches_query-89"><a href="#ItemReport.matches_query-89"><span class="linenos">89</span></a>            <span class="ow">or</span> <span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport.matches_query-90"><a href="#ItemReport.matches_query-90"><span class="linenos">90</span></a>        <span class="p">)</span>
+</span><span id="ItemReport.matches_query-91"><a href="#ItemReport.matches_query-91"><span class="linenos">91</span></a>        <span class="n">date_match</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="ItemReport.matches_query-92"><a href="#ItemReport.matches_query-92"><span class="linenos">92</span></a>            <span class="ow">not</span> <span class="n">date</span>
+</span><span id="ItemReport.matches_query-93"><a href="#ItemReport.matches_query-93"><span class="linenos">93</span></a>            <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="ItemReport.matches_query-94"><a href="#ItemReport.matches_query-94"><span class="linenos">94</span></a>        <span class="p">)</span>
+</span><span id="ItemReport.matches_query-95"><a href="#ItemReport.matches_query-95"><span class="linenos">95</span></a>        <span class="k">return</span> <span class="n">kw_match</span> <span class="ow">and</span> <span class="n">loc_match</span> <span class="ow">and</span> <span class="n">date_match</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Return True if this report is OPEN and matches search filters.</p>
+            <div class="docstring"><p>Return True if this report is active and matches filters.</p>
 </div>
 
 

@@ -2,19 +2,34 @@
 set namespaceSeparator none
 class "<color:red>AuthenticationError</color>" as models.AuthenticationError {
 }
+class "<color:red>AuthorizationError</color>" as models.AuthorizationError {
+}
 class "Claim" as models.Claim {
   claim_id : int
   claimant_username : str
   ownership_details : str
+  proof_file : str
   report_id : int
+}
+class "DatabaseStorage" as storage.DatabaseStorage {
+  db_path : str
+  close() -> None
+  insert_claim(claim: Claim) -> int
+  insert_notification(username: str, message: str) -> Notification
+  insert_report(report: ItemReport) -> int
+  load_notifications(username: str) -> List[Notification]
+  load_reports() -> Dict[int, ItemReport]
+  update_report_status(report_id: int, status: str) -> None
 }
 class "<color:red>DuplicateClaimError</color>" as models.DuplicateClaimError {
 }
 class "GVSUAuthService" as services.GVSUAuthService {
+  get_user_role(username: str) -> str
   verify_credentials(username: str, password: str) -> bool
 }
 class "ItemReport" as models.ItemReport {
   claims : List[Claim]
+  coordinates : str
   description : str
   location : str
   report_id : int
@@ -30,26 +45,42 @@ class "LostAndFoundSystem" as system.LostAndFoundSystem {
   current_user : NoneType, Optional[User]
   map_service
   reports : Dict[int, ItemReport]
-  claim_item(report_id: int, ownership_details: str) -> Claim
+  storage
+  claim_item(report_id: int, ownership_details: str, proof_file: str) -> Claim
+  get_my_notifications() -> List[Notification]
   get_report_details(report_id: int) -> ItemReport
   log_in(username: str, password: str) -> bool
   log_out() -> None
-  reject_duplicate_claim(report: ItemReport) -> None
+  reject_duplicate_claim(report: ItemReport, claimant_username: str) -> None
   report_found_item(description: str, time_found: str, location: str) -> ItemReport
   report_lost_item(description: str, time_lost: str, location: str) -> ItemReport
   search_for_item(keyword: str, location: str, date: str) -> List[ItemReport]
   update_report_status(report_id: int, new_status: str) -> ItemReport
 }
 class "MapAPIService" as services.MapAPIService {
-  display_map_for_location(location: str) -> str
+  active_markers : Dict[int, str]
+  add_marker(report_id: int, location: str) -> str
+  get_coordinates(location: str) -> str
   list_locations() -> List[str]
+  remove_marker(report_id: int) -> bool
+  spatial_search(location: str) -> Optional[str]
+}
+class "MatchingService" as services.MatchingService {
+  find_potential_matches(new_report: ItemReport, existing_reports: List[ItemReport]) -> List[ItemReport]
+}
+class "Notification" as models.Notification {
+  message : str
+  notification_id : int
+  recipient_username : str
 }
 class "User" as models.User {
   is_authenticated : bool
+  role : str
   username : str
 }
-system.LostAndFoundSystem --> models.ItemReport : reports
 system.LostAndFoundSystem --> services.GVSUAuthService : auth_service
 system.LostAndFoundSystem --> services.MapAPIService : map_service
+system.LostAndFoundSystem --> storage.DatabaseStorage : storage
+models.ItemReport --* system.LostAndFoundSystem : reports
 models.User --* system.LostAndFoundSystem : current_user
 @enduml

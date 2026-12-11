@@ -41,6 +41,9 @@
                         <li>
                                 <a class="function" href="#GVSUAuthService.verify_credentials">verify_credentials</a>
                         </li>
+                        <li>
+                                <a class="function" href="#GVSUAuthService.get_user_role">get_user_role</a>
+                        </li>
                 </ul>
 
             </li>
@@ -51,10 +54,31 @@
                                 <a class="function" href="#MapAPIService.__init__">MapAPIService</a>
                         </li>
                         <li>
+                                <a class="variable" href="#MapAPIService.active_markers">active_markers</a>
+                        </li>
+                        <li>
                                 <a class="function" href="#MapAPIService.list_locations">list_locations</a>
                         </li>
                         <li>
-                                <a class="function" href="#MapAPIService.display_map_for_location">display_map_for_location</a>
+                                <a class="function" href="#MapAPIService.get_coordinates">get_coordinates</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#MapAPIService.spatial_search">spatial_search</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#MapAPIService.add_marker">add_marker</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#MapAPIService.remove_marker">remove_marker</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#MatchingService">MatchingService</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#MatchingService.find_potential_matches">find_potential_matches</a>
                         </li>
                 </ul>
 
@@ -75,61 +99,119 @@
                     <h1 class="modulename">
 services    </h1>
 
-                        <div class="docstring"><p>External service adapters for GVSU Authentication System and Map API.</p>
+                        <div class="docstring"><p>External service adapters and automatic matching for Release 2.</p>
 </div>
 
                         <input id="mod-services-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 
                         <label class="view-source-button" for="mod-services-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">"""External service adapters for GVSU Authentication System and Map API."""</span>
-</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GVSUAuthService</span><span class="p">:</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="w">    </span><span class="sd">"""Adapter for the external GVSU Authentication System actor."""</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="w">        </span><span class="sd">"""Initialize the authentication service with valid test accounts."""</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="s2">"gvsu2026"</span><span class="p">,</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="s2">"lakers123"</span><span class="p">,</span>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="s2">"anchorup"</span><span class="p">,</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>        <span class="p">}</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>        <span class="n">expected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>        <span class="k">return</span> <span class="n">expected</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">expected</span> <span class="o">==</span> <span class="n">password</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MapAPIService</span><span class="p">:</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="w">    </span><span class="sd">"""Adapter for the external Map API actor."""</span>
-</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="w">        </span><span class="sd">"""Initialize supported GVSU campus locations."""</span>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
-</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
-</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
-</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="p">}</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a><span class="w">        </span><span class="sd">"""Return a list of valid campus locations from the Map API."""</span>
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>
-</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">display_map_for_location</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a><span class="w">        </span><span class="sd">"""Simulate displaying the map and returning pin coordinates."""</span>
-</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>            <span class="n">location</span><span class="p">,</span>
-</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
-</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>        <span class="p">)</span>
-</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[Map API Pin: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos">  1</span></a><span class="sd">"""External service adapters and automatic matching for Release 2."""</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos">  2</span></a>
+</span><span id="L-3"><a href="#L-3"><span class="linenos">  3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos">  4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ItemReport</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos">  5</span></a>
+</span><span id="L-6"><a href="#L-6"><span class="linenos">  6</span></a>
+</span><span id="L-7"><a href="#L-7"><span class="linenos">  7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GVSUAuthService</span><span class="p">:</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos">  8</span></a><span class="w">    </span><span class="sd">"""Adapter for the external GVSU Authentication System actor."""</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos">  9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos"> 10</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos"> 11</span></a><span class="w">        </span><span class="sd">"""Initialize valid GVSU accounts with role assignments."""</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos"> 12</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos"> 13</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"gvsu2026"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos"> 14</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"lakers123"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos"> 15</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"anchorup"</span><span class="p">,</span> <span class="s2">"ADMIN"</span><span class="p">),</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos"> 16</span></a>        <span class="p">}</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos"> 17</span></a>
+</span><span id="L-18"><a href="#L-18"><span class="linenos"> 18</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos"> 19</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos"> 20</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos"> 22</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos"> 23</span></a>        <span class="k">return</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">password</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos"> 24</span></a>
+</span><span id="L-25"><a href="#L-25"><span class="linenos"> 25</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_user_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos"> 26</span></a><span class="w">        </span><span class="sd">"""Return the role ('USER' or 'ADMIN') for a valid GVSU account."""</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos"> 27</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos"> 28</span></a>        <span class="k">return</span> <span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"USER"</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos"> 29</span></a>
+</span><span id="L-30"><a href="#L-30"><span class="linenos"> 30</span></a>
+</span><span id="L-31"><a href="#L-31"><span class="linenos"> 31</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MapAPIService</span><span class="p">:</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos"> 32</span></a><span class="w">    </span><span class="sd">"""Adapter for the external Map API actor with spatial markers."""</span>
+</span><span id="L-33"><a href="#L-33"><span class="linenos"> 33</span></a>
+</span><span id="L-34"><a href="#L-34"><span class="linenos"> 34</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos"> 35</span></a><span class="w">        </span><span class="sd">"""Initialize GVSU campus coordinates and active marker tracking."""</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos"> 36</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos"> 38</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos"> 39</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
+</span><span id="L-40"><a href="#L-40"><span class="linenos"> 40</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos"> 41</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos"> 42</span></a>        <span class="p">}</span>
+</span><span id="L-43"><a href="#L-43"><span class="linenos"> 43</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos"> 44</span></a>
+</span><span id="L-45"><a href="#L-45"><span class="linenos"> 45</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="L-46"><a href="#L-46"><span class="linenos"> 46</span></a><span class="w">        </span><span class="sd">"""Return a list of supported GVSU campus locations."""</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos"> 47</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos"> 48</span></a>
+</span><span id="L-49"><a href="#L-49"><span class="linenos"> 49</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-50"><a href="#L-50"><span class="linenos"> 50</span></a><span class="w">        </span><span class="sd">"""Retrieve geographic coordinates for a campus location."""</span>
+</span><span id="L-51"><a href="#L-51"><span class="linenos"> 51</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos"> 52</span></a>            <span class="n">location</span><span class="p">,</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos"> 53</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
+</span><span id="L-54"><a href="#L-54"><span class="linenos"> 54</span></a>        <span class="p">)</span>
+</span><span id="L-55"><a href="#L-55"><span class="linenos"> 55</span></a>
+</span><span id="L-56"><a href="#L-56"><span class="linenos"> 56</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">spatial_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="L-57"><a href="#L-57"><span class="linenos"> 57</span></a><span class="w">        </span><span class="sd">"""Send a spatial data request for a location-based search."""</span>
+</span><span id="L-58"><a href="#L-58"><span class="linenos"> 58</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span id="L-59"><a href="#L-59"><span class="linenos"> 59</span></a>            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos"> 60</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos"> 61</span></a>
+</span><span id="L-62"><a href="#L-62"><span class="linenos"> 62</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-63"><a href="#L-63"><span class="linenos"> 63</span></a><span class="w">        </span><span class="sd">"""Pin an active report marker on the campus map."""</span>
+</span><span id="L-64"><a href="#L-64"><span class="linenos"> 64</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+</span><span id="L-65"><a href="#L-65"><span class="linenos"> 65</span></a>        <span class="n">marker</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"[Map Pin #</span><span class="si">{</span><span class="n">report_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+</span><span id="L-66"><a href="#L-66"><span class="linenos"> 66</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">[</span><span class="n">report_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">marker</span>
+</span><span id="L-67"><a href="#L-67"><span class="linenos"> 67</span></a>        <span class="k">return</span> <span class="n">marker</span>
+</span><span id="L-68"><a href="#L-68"><span class="linenos"> 68</span></a>
+</span><span id="L-69"><a href="#L-69"><span class="linenos"> 69</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">remove_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="L-70"><a href="#L-70"><span class="linenos"> 70</span></a><span class="w">        </span><span class="sd">"""Remove a report marker from the active map view when closed."""</span>
+</span><span id="L-71"><a href="#L-71"><span class="linenos"> 71</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">report_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="L-72"><a href="#L-72"><span class="linenos"> 72</span></a>
+</span><span id="L-73"><a href="#L-73"><span class="linenos"> 73</span></a>
+</span><span id="L-74"><a href="#L-74"><span class="linenos"> 74</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MatchingService</span><span class="p">:</span>
+</span><span id="L-75"><a href="#L-75"><span class="linenos"> 75</span></a><span class="w">    </span><span class="sd">"""Automatically identifies potential matches between lost/found items."""</span>
+</span><span id="L-76"><a href="#L-76"><span class="linenos"> 76</span></a>
+</span><span id="L-77"><a href="#L-77"><span class="linenos"> 77</span></a>    <span class="nd">@staticmethod</span>
+</span><span id="L-78"><a href="#L-78"><span class="linenos"> 78</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">find_potential_matches</span><span class="p">(</span>
+</span><span id="L-79"><a href="#L-79"><span class="linenos"> 79</span></a>        <span class="n">new_report</span><span class="p">:</span> <span class="n">ItemReport</span><span class="p">,</span>
+</span><span id="L-80"><a href="#L-80"><span class="linenos"> 80</span></a>        <span class="n">existing_reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">],</span>
+</span><span id="L-81"><a href="#L-81"><span class="linenos"> 81</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]:</span>
+</span><span id="L-82"><a href="#L-82"><span class="linenos"> 82</span></a><span class="w">        </span><span class="sd">"""Return active opposite-type reports sharing keywords or location."""</span>
+</span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a>        <span class="n">matches</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="L-84"><a href="#L-84"><span class="linenos"> 84</span></a>        <span class="n">new_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a>            <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-86"><a href="#L-86"><span class="linenos"> 86</span></a>            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">new_report</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="L-87"><a href="#L-87"><span class="linenos"> 87</span></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="L-88"><a href="#L-88"><span class="linenos"> 88</span></a>        <span class="p">}</span>
+</span><span id="L-89"><a href="#L-89"><span class="linenos"> 89</span></a>        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">existing_reports</span><span class="p">:</span>
+</span><span id="L-90"><a href="#L-90"><span class="linenos"> 90</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_id</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_id</span><span class="p">:</span>
+</span><span id="L-91"><a href="#L-91"><span class="linenos"> 91</span></a>                <span class="k">continue</span>
+</span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="L-93"><a href="#L-93"><span class="linenos"> 93</span></a>                <span class="k">continue</span>
+</span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_type</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_type</span><span class="p">:</span>
+</span><span id="L-95"><a href="#L-95"><span class="linenos"> 95</span></a>                <span class="k">continue</span>
+</span><span id="L-96"><a href="#L-96"><span class="linenos"> 96</span></a>            <span class="n">cand_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="L-97"><a href="#L-97"><span class="linenos"> 97</span></a>                <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-98"><a href="#L-98"><span class="linenos"> 98</span></a>                <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="L-99"><a href="#L-99"><span class="linenos"> 99</span></a>                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="L-100"><a href="#L-100"><span class="linenos">100</span></a>            <span class="p">}</span>
+</span><span id="L-101"><a href="#L-101"><span class="linenos">101</span></a>            <span class="n">same_loc</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-102"><a href="#L-102"><span class="linenos">102</span></a>                <span class="n">candidate</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="L-103"><a href="#L-103"><span class="linenos">103</span></a>            <span class="p">)</span>
+</span><span id="L-104"><a href="#L-104"><span class="linenos">104</span></a>            <span class="k">if</span> <span class="n">new_words</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">cand_words</span><span class="p">)</span> <span class="ow">or</span> <span class="n">same_loc</span><span class="p">:</span>
+</span><span id="L-105"><a href="#L-105"><span class="linenos">105</span></a>                <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+</span><span id="L-106"><a href="#L-106"><span class="linenos">106</span></a>        <span class="k">return</span> <span class="n">matches</span>
 </span></pre></div>
 
 
@@ -145,23 +227,28 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#GVSUAuthService"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService-7"><a href="#GVSUAuthService-7"><span class="linenos"> 7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GVSUAuthService</span><span class="p">:</span>
-</span><span id="GVSUAuthService-8"><a href="#GVSUAuthService-8"><span class="linenos"> 8</span></a><span class="w">    </span><span class="sd">"""Adapter for the external GVSU Authentication System actor."""</span>
-</span><span id="GVSUAuthService-9"><a href="#GVSUAuthService-9"><span class="linenos"> 9</span></a>
-</span><span id="GVSUAuthService-10"><a href="#GVSUAuthService-10"><span class="linenos">10</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="GVSUAuthService-11"><a href="#GVSUAuthService-11"><span class="linenos">11</span></a><span class="w">        </span><span class="sd">"""Initialize the authentication service with valid test accounts."""</span>
-</span><span id="GVSUAuthService-12"><a href="#GVSUAuthService-12"><span class="linenos">12</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="GVSUAuthService-13"><a href="#GVSUAuthService-13"><span class="linenos">13</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="s2">"gvsu2026"</span><span class="p">,</span>
-</span><span id="GVSUAuthService-14"><a href="#GVSUAuthService-14"><span class="linenos">14</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="s2">"lakers123"</span><span class="p">,</span>
-</span><span id="GVSUAuthService-15"><a href="#GVSUAuthService-15"><span class="linenos">15</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="s2">"anchorup"</span><span class="p">,</span>
-</span><span id="GVSUAuthService-16"><a href="#GVSUAuthService-16"><span class="linenos">16</span></a>        <span class="p">}</span>
-</span><span id="GVSUAuthService-17"><a href="#GVSUAuthService-17"><span class="linenos">17</span></a>
-</span><span id="GVSUAuthService-18"><a href="#GVSUAuthService-18"><span class="linenos">18</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="GVSUAuthService-19"><a href="#GVSUAuthService-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
-</span><span id="GVSUAuthService-20"><a href="#GVSUAuthService-20"><span class="linenos">20</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
-</span><span id="GVSUAuthService-21"><a href="#GVSUAuthService-21"><span class="linenos">21</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="GVSUAuthService-22"><a href="#GVSUAuthService-22"><span class="linenos">22</span></a>        <span class="n">expected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-</span><span id="GVSUAuthService-23"><a href="#GVSUAuthService-23"><span class="linenos">23</span></a>        <span class="k">return</span> <span class="n">expected</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">expected</span> <span class="o">==</span> <span class="n">password</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService-8"><a href="#GVSUAuthService-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GVSUAuthService</span><span class="p">:</span>
+</span><span id="GVSUAuthService-9"><a href="#GVSUAuthService-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">"""Adapter for the external GVSU Authentication System actor."""</span>
+</span><span id="GVSUAuthService-10"><a href="#GVSUAuthService-10"><span class="linenos">10</span></a>
+</span><span id="GVSUAuthService-11"><a href="#GVSUAuthService-11"><span class="linenos">11</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="GVSUAuthService-12"><a href="#GVSUAuthService-12"><span class="linenos">12</span></a><span class="w">        </span><span class="sd">"""Initialize valid GVSU accounts with role assignments."""</span>
+</span><span id="GVSUAuthService-13"><a href="#GVSUAuthService-13"><span class="linenos">13</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="GVSUAuthService-14"><a href="#GVSUAuthService-14"><span class="linenos">14</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"gvsu2026"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="GVSUAuthService-15"><a href="#GVSUAuthService-15"><span class="linenos">15</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"lakers123"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="GVSUAuthService-16"><a href="#GVSUAuthService-16"><span class="linenos">16</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"anchorup"</span><span class="p">,</span> <span class="s2">"ADMIN"</span><span class="p">),</span>
+</span><span id="GVSUAuthService-17"><a href="#GVSUAuthService-17"><span class="linenos">17</span></a>        <span class="p">}</span>
+</span><span id="GVSUAuthService-18"><a href="#GVSUAuthService-18"><span class="linenos">18</span></a>
+</span><span id="GVSUAuthService-19"><a href="#GVSUAuthService-19"><span class="linenos">19</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="GVSUAuthService-20"><a href="#GVSUAuthService-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
+</span><span id="GVSUAuthService-21"><a href="#GVSUAuthService-21"><span class="linenos">21</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
+</span><span id="GVSUAuthService-22"><a href="#GVSUAuthService-22"><span class="linenos">22</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="GVSUAuthService-23"><a href="#GVSUAuthService-23"><span class="linenos">23</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="GVSUAuthService-24"><a href="#GVSUAuthService-24"><span class="linenos">24</span></a>        <span class="k">return</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">password</span>
+</span><span id="GVSUAuthService-25"><a href="#GVSUAuthService-25"><span class="linenos">25</span></a>
+</span><span id="GVSUAuthService-26"><a href="#GVSUAuthService-26"><span class="linenos">26</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_user_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="GVSUAuthService-27"><a href="#GVSUAuthService-27"><span class="linenos">27</span></a><span class="w">        </span><span class="sd">"""Return the role ('USER' or 'ADMIN') for a valid GVSU account."""</span>
+</span><span id="GVSUAuthService-28"><a href="#GVSUAuthService-28"><span class="linenos">28</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="GVSUAuthService-29"><a href="#GVSUAuthService-29"><span class="linenos">29</span></a>        <span class="k">return</span> <span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"USER"</span>
 </span></pre></div>
 
 
@@ -179,17 +266,17 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#GVSUAuthService.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService.__init__-10"><a href="#GVSUAuthService.__init__-10"><span class="linenos">10</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="GVSUAuthService.__init__-11"><a href="#GVSUAuthService.__init__-11"><span class="linenos">11</span></a><span class="w">        </span><span class="sd">"""Initialize the authentication service with valid test accounts."""</span>
-</span><span id="GVSUAuthService.__init__-12"><a href="#GVSUAuthService.__init__-12"><span class="linenos">12</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="GVSUAuthService.__init__-13"><a href="#GVSUAuthService.__init__-13"><span class="linenos">13</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="s2">"gvsu2026"</span><span class="p">,</span>
-</span><span id="GVSUAuthService.__init__-14"><a href="#GVSUAuthService.__init__-14"><span class="linenos">14</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="s2">"lakers123"</span><span class="p">,</span>
-</span><span id="GVSUAuthService.__init__-15"><a href="#GVSUAuthService.__init__-15"><span class="linenos">15</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="s2">"anchorup"</span><span class="p">,</span>
-</span><span id="GVSUAuthService.__init__-16"><a href="#GVSUAuthService.__init__-16"><span class="linenos">16</span></a>        <span class="p">}</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService.__init__-11"><a href="#GVSUAuthService.__init__-11"><span class="linenos">11</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="GVSUAuthService.__init__-12"><a href="#GVSUAuthService.__init__-12"><span class="linenos">12</span></a><span class="w">        </span><span class="sd">"""Initialize valid GVSU accounts with role assignments."""</span>
+</span><span id="GVSUAuthService.__init__-13"><a href="#GVSUAuthService.__init__-13"><span class="linenos">13</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="GVSUAuthService.__init__-14"><a href="#GVSUAuthService.__init__-14"><span class="linenos">14</span></a>            <span class="s2">"neemem"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"gvsu2026"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="GVSUAuthService.__init__-15"><a href="#GVSUAuthService.__init__-15"><span class="linenos">15</span></a>            <span class="s2">"student1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"lakers123"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">),</span>
+</span><span id="GVSUAuthService.__init__-16"><a href="#GVSUAuthService.__init__-16"><span class="linenos">16</span></a>            <span class="s2">"faculty1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"anchorup"</span><span class="p">,</span> <span class="s2">"ADMIN"</span><span class="p">),</span>
+</span><span id="GVSUAuthService.__init__-17"><a href="#GVSUAuthService.__init__-17"><span class="linenos">17</span></a>        <span class="p">}</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Initialize the authentication service with valid test accounts.</p>
+            <div class="docstring"><p>Initialize valid GVSU accounts with role assignments.</p>
 </div>
 
 
@@ -205,16 +292,39 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#GVSUAuthService.verify_credentials"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService.verify_credentials-18"><a href="#GVSUAuthService.verify_credentials-18"><span class="linenos">18</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="GVSUAuthService.verify_credentials-19"><a href="#GVSUAuthService.verify_credentials-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
-</span><span id="GVSUAuthService.verify_credentials-20"><a href="#GVSUAuthService.verify_credentials-20"><span class="linenos">20</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
-</span><span id="GVSUAuthService.verify_credentials-21"><a href="#GVSUAuthService.verify_credentials-21"><span class="linenos">21</span></a>            <span class="k">return</span> <span class="kc">False</span>
-</span><span id="GVSUAuthService.verify_credentials-22"><a href="#GVSUAuthService.verify_credentials-22"><span class="linenos">22</span></a>        <span class="n">expected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-</span><span id="GVSUAuthService.verify_credentials-23"><a href="#GVSUAuthService.verify_credentials-23"><span class="linenos">23</span></a>        <span class="k">return</span> <span class="n">expected</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">expected</span> <span class="o">==</span> <span class="n">password</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService.verify_credentials-19"><a href="#GVSUAuthService.verify_credentials-19"><span class="linenos">19</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="GVSUAuthService.verify_credentials-20"><a href="#GVSUAuthService.verify_credentials-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Return True if the username and password are valid GVSU logins."""</span>
+</span><span id="GVSUAuthService.verify_credentials-21"><a href="#GVSUAuthService.verify_credentials-21"><span class="linenos">21</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">username</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
+</span><span id="GVSUAuthService.verify_credentials-22"><a href="#GVSUAuthService.verify_credentials-22"><span class="linenos">22</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="GVSUAuthService.verify_credentials-23"><a href="#GVSUAuthService.verify_credentials-23"><span class="linenos">23</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="GVSUAuthService.verify_credentials-24"><a href="#GVSUAuthService.verify_credentials-24"><span class="linenos">24</span></a>        <span class="k">return</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">password</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Return True if the username and password are valid GVSU logins.</p>
+</div>
+
+
+                            </div>
+                            <div id="GVSUAuthService.get_user_role" class="classattr">
+                                        <input id="GVSUAuthService.get_user_role-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">get_user_role</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">username</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">str</span>:</span></span>
+
+                <label class="view-source-button" for="GVSUAuthService.get_user_role-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#GVSUAuthService.get_user_role"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="GVSUAuthService.get_user_role-26"><a href="#GVSUAuthService.get_user_role-26"><span class="linenos">26</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_user_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="GVSUAuthService.get_user_role-27"><a href="#GVSUAuthService.get_user_role-27"><span class="linenos">27</span></a><span class="w">        </span><span class="sd">"""Return the role ('USER' or 'ADMIN') for a valid GVSU account."""</span>
+</span><span id="GVSUAuthService.get_user_role-28"><a href="#GVSUAuthService.get_user_role-28"><span class="linenos">28</span></a>        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_accounts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span><span id="GVSUAuthService.get_user_role-29"><a href="#GVSUAuthService.get_user_role-29"><span class="linenos">29</span></a>        <span class="k">return</span> <span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"USER"</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Return the role ('USER' or 'ADMIN') for a valid GVSU account.</p>
 </div>
 
 
@@ -231,34 +341,51 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#MapAPIService"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService-26"><a href="#MapAPIService-26"><span class="linenos">26</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MapAPIService</span><span class="p">:</span>
-</span><span id="MapAPIService-27"><a href="#MapAPIService-27"><span class="linenos">27</span></a><span class="w">    </span><span class="sd">"""Adapter for the external Map API actor."""</span>
-</span><span id="MapAPIService-28"><a href="#MapAPIService-28"><span class="linenos">28</span></a>
-</span><span id="MapAPIService-29"><a href="#MapAPIService-29"><span class="linenos">29</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="MapAPIService-30"><a href="#MapAPIService-30"><span class="linenos">30</span></a><span class="w">        </span><span class="sd">"""Initialize supported GVSU campus locations."""</span>
-</span><span id="MapAPIService-31"><a href="#MapAPIService-31"><span class="linenos">31</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="MapAPIService-32"><a href="#MapAPIService-32"><span class="linenos">32</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
-</span><span id="MapAPIService-33"><a href="#MapAPIService-33"><span class="linenos">33</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
-</span><span id="MapAPIService-34"><a href="#MapAPIService-34"><span class="linenos">34</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
-</span><span id="MapAPIService-35"><a href="#MapAPIService-35"><span class="linenos">35</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
-</span><span id="MapAPIService-36"><a href="#MapAPIService-36"><span class="linenos">36</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
-</span><span id="MapAPIService-37"><a href="#MapAPIService-37"><span class="linenos">37</span></a>        <span class="p">}</span>
-</span><span id="MapAPIService-38"><a href="#MapAPIService-38"><span class="linenos">38</span></a>
-</span><span id="MapAPIService-39"><a href="#MapAPIService-39"><span class="linenos">39</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="MapAPIService-40"><a href="#MapAPIService-40"><span class="linenos">40</span></a><span class="w">        </span><span class="sd">"""Return a list of valid campus locations from the Map API."""</span>
-</span><span id="MapAPIService-41"><a href="#MapAPIService-41"><span class="linenos">41</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-</span><span id="MapAPIService-42"><a href="#MapAPIService-42"><span class="linenos">42</span></a>
-</span><span id="MapAPIService-43"><a href="#MapAPIService-43"><span class="linenos">43</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">display_map_for_location</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="MapAPIService-44"><a href="#MapAPIService-44"><span class="linenos">44</span></a><span class="w">        </span><span class="sd">"""Simulate displaying the map and returning pin coordinates."""</span>
-</span><span id="MapAPIService-45"><a href="#MapAPIService-45"><span class="linenos">45</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-</span><span id="MapAPIService-46"><a href="#MapAPIService-46"><span class="linenos">46</span></a>            <span class="n">location</span><span class="p">,</span>
-</span><span id="MapAPIService-47"><a href="#MapAPIService-47"><span class="linenos">47</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
-</span><span id="MapAPIService-48"><a href="#MapAPIService-48"><span class="linenos">48</span></a>        <span class="p">)</span>
-</span><span id="MapAPIService-49"><a href="#MapAPIService-49"><span class="linenos">49</span></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[Map API Pin: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService-32"><a href="#MapAPIService-32"><span class="linenos">32</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MapAPIService</span><span class="p">:</span>
+</span><span id="MapAPIService-33"><a href="#MapAPIService-33"><span class="linenos">33</span></a><span class="w">    </span><span class="sd">"""Adapter for the external Map API actor with spatial markers."""</span>
+</span><span id="MapAPIService-34"><a href="#MapAPIService-34"><span class="linenos">34</span></a>
+</span><span id="MapAPIService-35"><a href="#MapAPIService-35"><span class="linenos">35</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MapAPIService-36"><a href="#MapAPIService-36"><span class="linenos">36</span></a><span class="w">        </span><span class="sd">"""Initialize GVSU campus coordinates and active marker tracking."""</span>
+</span><span id="MapAPIService-37"><a href="#MapAPIService-37"><span class="linenos">37</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MapAPIService-38"><a href="#MapAPIService-38"><span class="linenos">38</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
+</span><span id="MapAPIService-39"><a href="#MapAPIService-39"><span class="linenos">39</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
+</span><span id="MapAPIService-40"><a href="#MapAPIService-40"><span class="linenos">40</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
+</span><span id="MapAPIService-41"><a href="#MapAPIService-41"><span class="linenos">41</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
+</span><span id="MapAPIService-42"><a href="#MapAPIService-42"><span class="linenos">42</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
+</span><span id="MapAPIService-43"><a href="#MapAPIService-43"><span class="linenos">43</span></a>        <span class="p">}</span>
+</span><span id="MapAPIService-44"><a href="#MapAPIService-44"><span class="linenos">44</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="MapAPIService-45"><a href="#MapAPIService-45"><span class="linenos">45</span></a>
+</span><span id="MapAPIService-46"><a href="#MapAPIService-46"><span class="linenos">46</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="MapAPIService-47"><a href="#MapAPIService-47"><span class="linenos">47</span></a><span class="w">        </span><span class="sd">"""Return a list of supported GVSU campus locations."""</span>
+</span><span id="MapAPIService-48"><a href="#MapAPIService-48"><span class="linenos">48</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span><span id="MapAPIService-49"><a href="#MapAPIService-49"><span class="linenos">49</span></a>
+</span><span id="MapAPIService-50"><a href="#MapAPIService-50"><span class="linenos">50</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="MapAPIService-51"><a href="#MapAPIService-51"><span class="linenos">51</span></a><span class="w">        </span><span class="sd">"""Retrieve geographic coordinates for a campus location."""</span>
+</span><span id="MapAPIService-52"><a href="#MapAPIService-52"><span class="linenos">52</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="MapAPIService-53"><a href="#MapAPIService-53"><span class="linenos">53</span></a>            <span class="n">location</span><span class="p">,</span>
+</span><span id="MapAPIService-54"><a href="#MapAPIService-54"><span class="linenos">54</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
+</span><span id="MapAPIService-55"><a href="#MapAPIService-55"><span class="linenos">55</span></a>        <span class="p">)</span>
+</span><span id="MapAPIService-56"><a href="#MapAPIService-56"><span class="linenos">56</span></a>
+</span><span id="MapAPIService-57"><a href="#MapAPIService-57"><span class="linenos">57</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">spatial_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="MapAPIService-58"><a href="#MapAPIService-58"><span class="linenos">58</span></a><span class="w">        </span><span class="sd">"""Send a spatial data request for a location-based search."""</span>
+</span><span id="MapAPIService-59"><a href="#MapAPIService-59"><span class="linenos">59</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span id="MapAPIService-60"><a href="#MapAPIService-60"><span class="linenos">60</span></a>            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="MapAPIService-61"><a href="#MapAPIService-61"><span class="linenos">61</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span id="MapAPIService-62"><a href="#MapAPIService-62"><span class="linenos">62</span></a>
+</span><span id="MapAPIService-63"><a href="#MapAPIService-63"><span class="linenos">63</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="MapAPIService-64"><a href="#MapAPIService-64"><span class="linenos">64</span></a><span class="w">        </span><span class="sd">"""Pin an active report marker on the campus map."""</span>
+</span><span id="MapAPIService-65"><a href="#MapAPIService-65"><span class="linenos">65</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+</span><span id="MapAPIService-66"><a href="#MapAPIService-66"><span class="linenos">66</span></a>        <span class="n">marker</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"[Map Pin #</span><span class="si">{</span><span class="n">report_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+</span><span id="MapAPIService-67"><a href="#MapAPIService-67"><span class="linenos">67</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">[</span><span class="n">report_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">marker</span>
+</span><span id="MapAPIService-68"><a href="#MapAPIService-68"><span class="linenos">68</span></a>        <span class="k">return</span> <span class="n">marker</span>
+</span><span id="MapAPIService-69"><a href="#MapAPIService-69"><span class="linenos">69</span></a>
+</span><span id="MapAPIService-70"><a href="#MapAPIService-70"><span class="linenos">70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">remove_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="MapAPIService-71"><a href="#MapAPIService-71"><span class="linenos">71</span></a><span class="w">        </span><span class="sd">"""Remove a report marker from the active map view when closed."""</span>
+</span><span id="MapAPIService-72"><a href="#MapAPIService-72"><span class="linenos">72</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">report_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Adapter for the external Map API actor.</p>
+            <div class="docstring"><p>Adapter for the external Map API actor with spatial markers.</p>
 </div>
 
 
@@ -272,21 +399,33 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#MapAPIService.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.__init__-29"><a href="#MapAPIService.__init__-29"><span class="linenos">29</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="MapAPIService.__init__-30"><a href="#MapAPIService.__init__-30"><span class="linenos">30</span></a><span class="w">        </span><span class="sd">"""Initialize supported GVSU campus locations."""</span>
-</span><span id="MapAPIService.__init__-31"><a href="#MapAPIService.__init__-31"><span class="linenos">31</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="MapAPIService.__init__-32"><a href="#MapAPIService.__init__-32"><span class="linenos">32</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
-</span><span id="MapAPIService.__init__-33"><a href="#MapAPIService.__init__-33"><span class="linenos">33</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
-</span><span id="MapAPIService.__init__-34"><a href="#MapAPIService.__init__-34"><span class="linenos">34</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
-</span><span id="MapAPIService.__init__-35"><a href="#MapAPIService.__init__-35"><span class="linenos">35</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
-</span><span id="MapAPIService.__init__-36"><a href="#MapAPIService.__init__-36"><span class="linenos">36</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
-</span><span id="MapAPIService.__init__-37"><a href="#MapAPIService.__init__-37"><span class="linenos">37</span></a>        <span class="p">}</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.__init__-35"><a href="#MapAPIService.__init__-35"><span class="linenos">35</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MapAPIService.__init__-36"><a href="#MapAPIService.__init__-36"><span class="linenos">36</span></a><span class="w">        </span><span class="sd">"""Initialize GVSU campus coordinates and active marker tracking."""</span>
+</span><span id="MapAPIService.__init__-37"><a href="#MapAPIService.__init__-37"><span class="linenos">37</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MapAPIService.__init__-38"><a href="#MapAPIService.__init__-38"><span class="linenos">38</span></a>            <span class="s2">"Mackinac Hall"</span><span class="p">:</span> <span class="s2">"42.9665 N, 85.8869 W"</span><span class="p">,</span>
+</span><span id="MapAPIService.__init__-39"><a href="#MapAPIService.__init__-39"><span class="linenos">39</span></a>            <span class="s2">"Kirkhof Center"</span><span class="p">:</span> <span class="s2">"42.9629 N, 85.8887 W"</span><span class="p">,</span>
+</span><span id="MapAPIService.__init__-40"><a href="#MapAPIService.__init__-40"><span class="linenos">40</span></a>            <span class="s2">"Mary Idema Pew Library"</span><span class="p">:</span> <span class="s2">"42.9628 N, 85.8913 W"</span><span class="p">,</span>
+</span><span id="MapAPIService.__init__-41"><a href="#MapAPIService.__init__-41"><span class="linenos">41</span></a>            <span class="s2">"Fieldhouse"</span><span class="p">:</span> <span class="s2">"42.9680 N, 85.8895 W"</span><span class="p">,</span>
+</span><span id="MapAPIService.__init__-42"><a href="#MapAPIService.__init__-42"><span class="linenos">42</span></a>            <span class="s2">"Padnos Hall"</span><span class="p">:</span> <span class="s2">"42.9658 N, 85.8878 W"</span><span class="p">,</span>
+</span><span id="MapAPIService.__init__-43"><a href="#MapAPIService.__init__-43"><span class="linenos">43</span></a>        <span class="p">}</span>
+</span><span id="MapAPIService.__init__-44"><a href="#MapAPIService.__init__-44"><span class="linenos">44</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Initialize supported GVSU campus locations.</p>
+            <div class="docstring"><p>Initialize GVSU campus coordinates and active marker tracking.</p>
 </div>
 
+
+                            </div>
+                            <div id="MapAPIService.active_markers" class="classattr">
+                                <div class="attr variable">
+            <span class="name">active_markers</span><span class="annotation">: Dict[int, str]</span>
+
+        
+    </div>
+    <a class="headerlink" href="#MapAPIService.active_markers"></a>
+    
+    
 
                             </div>
                             <div id="MapAPIService.list_locations" class="classattr">
@@ -300,39 +439,211 @@ services    </h1>
 
     </div>
     <a class="headerlink" href="#MapAPIService.list_locations"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.list_locations-39"><a href="#MapAPIService.list_locations-39"><span class="linenos">39</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="MapAPIService.list_locations-40"><a href="#MapAPIService.list_locations-40"><span class="linenos">40</span></a><span class="w">        </span><span class="sd">"""Return a list of valid campus locations from the Map API."""</span>
-</span><span id="MapAPIService.list_locations-41"><a href="#MapAPIService.list_locations-41"><span class="linenos">41</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.list_locations-46"><a href="#MapAPIService.list_locations-46"><span class="linenos">46</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_locations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="MapAPIService.list_locations-47"><a href="#MapAPIService.list_locations-47"><span class="linenos">47</span></a><span class="w">        </span><span class="sd">"""Return a list of supported GVSU campus locations."""</span>
+</span><span id="MapAPIService.list_locations-48"><a href="#MapAPIService.list_locations-48"><span class="linenos">48</span></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Return a list of valid campus locations from the Map API.</p>
+            <div class="docstring"><p>Return a list of supported GVSU campus locations.</p>
 </div>
 
 
                             </div>
-                            <div id="MapAPIService.display_map_for_location" class="classattr">
-                                        <input id="MapAPIService.display_map_for_location-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+                            <div id="MapAPIService.get_coordinates" class="classattr">
+                                        <input id="MapAPIService.get_coordinates-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 <div class="attr function">
             
         <span class="def">def</span>
-        <span class="name">display_map_for_location</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">str</span>:</span></span>
+        <span class="name">get_coordinates</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">str</span>:</span></span>
 
-                <label class="view-source-button" for="MapAPIService.display_map_for_location-view-source"><span>View Source</span></label>
+                <label class="view-source-button" for="MapAPIService.get_coordinates-view-source"><span>View Source</span></label>
 
     </div>
-    <a class="headerlink" href="#MapAPIService.display_map_for_location"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.display_map_for_location-43"><a href="#MapAPIService.display_map_for_location-43"><span class="linenos">43</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">display_map_for_location</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="MapAPIService.display_map_for_location-44"><a href="#MapAPIService.display_map_for_location-44"><span class="linenos">44</span></a><span class="w">        </span><span class="sd">"""Simulate displaying the map and returning pin coordinates."""</span>
-</span><span id="MapAPIService.display_map_for_location-45"><a href="#MapAPIService.display_map_for_location-45"><span class="linenos">45</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-</span><span id="MapAPIService.display_map_for_location-46"><a href="#MapAPIService.display_map_for_location-46"><span class="linenos">46</span></a>            <span class="n">location</span><span class="p">,</span>
-</span><span id="MapAPIService.display_map_for_location-47"><a href="#MapAPIService.display_map_for_location-47"><span class="linenos">47</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
-</span><span id="MapAPIService.display_map_for_location-48"><a href="#MapAPIService.display_map_for_location-48"><span class="linenos">48</span></a>        <span class="p">)</span>
-</span><span id="MapAPIService.display_map_for_location-49"><a href="#MapAPIService.display_map_for_location-49"><span class="linenos">49</span></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[Map API Pin: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+    <a class="headerlink" href="#MapAPIService.get_coordinates"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.get_coordinates-50"><a href="#MapAPIService.get_coordinates-50"><span class="linenos">50</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="MapAPIService.get_coordinates-51"><a href="#MapAPIService.get_coordinates-51"><span class="linenos">51</span></a><span class="w">        </span><span class="sd">"""Retrieve geographic coordinates for a campus location."""</span>
+</span><span id="MapAPIService.get_coordinates-52"><a href="#MapAPIService.get_coordinates-52"><span class="linenos">52</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_campus_locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="MapAPIService.get_coordinates-53"><a href="#MapAPIService.get_coordinates-53"><span class="linenos">53</span></a>            <span class="n">location</span><span class="p">,</span>
+</span><span id="MapAPIService.get_coordinates-54"><a href="#MapAPIService.get_coordinates-54"><span class="linenos">54</span></a>            <span class="s2">"42.9634 N, 85.8885 W (GVSU Allendale Campus)"</span><span class="p">,</span>
+</span><span id="MapAPIService.get_coordinates-55"><a href="#MapAPIService.get_coordinates-55"><span class="linenos">55</span></a>        <span class="p">)</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Simulate displaying the map and returning pin coordinates.</p>
+            <div class="docstring"><p>Retrieve geographic coordinates for a campus location.</p>
+</div>
+
+
+                            </div>
+                            <div id="MapAPIService.spatial_search" class="classattr">
+                                        <input id="MapAPIService.spatial_search-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">spatial_search</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="MapAPIService.spatial_search-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MapAPIService.spatial_search"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.spatial_search-57"><a href="#MapAPIService.spatial_search-57"><span class="linenos">57</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">spatial_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="MapAPIService.spatial_search-58"><a href="#MapAPIService.spatial_search-58"><span class="linenos">58</span></a><span class="w">        </span><span class="sd">"""Send a spatial data request for a location-based search."""</span>
+</span><span id="MapAPIService.spatial_search-59"><a href="#MapAPIService.spatial_search-59"><span class="linenos">59</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span id="MapAPIService.spatial_search-60"><a href="#MapAPIService.spatial_search-60"><span class="linenos">60</span></a>            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="MapAPIService.spatial_search-61"><a href="#MapAPIService.spatial_search-61"><span class="linenos">61</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Send a spatial data request for a location-based search.</p>
+</div>
+
+
+                            </div>
+                            <div id="MapAPIService.add_marker" class="classattr">
+                                        <input id="MapAPIService.add_marker-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">add_marker</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">str</span>:</span></span>
+
+                <label class="view-source-button" for="MapAPIService.add_marker-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MapAPIService.add_marker"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.add_marker-63"><a href="#MapAPIService.add_marker-63"><span class="linenos">63</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="MapAPIService.add_marker-64"><a href="#MapAPIService.add_marker-64"><span class="linenos">64</span></a><span class="w">        </span><span class="sd">"""Pin an active report marker on the campus map."""</span>
+</span><span id="MapAPIService.add_marker-65"><a href="#MapAPIService.add_marker-65"><span class="linenos">65</span></a>        <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+</span><span id="MapAPIService.add_marker-66"><a href="#MapAPIService.add_marker-66"><span class="linenos">66</span></a>        <span class="n">marker</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"[Map Pin #</span><span class="si">{</span><span class="n">report_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2">]"</span>
+</span><span id="MapAPIService.add_marker-67"><a href="#MapAPIService.add_marker-67"><span class="linenos">67</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="p">[</span><span class="n">report_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">marker</span>
+</span><span id="MapAPIService.add_marker-68"><a href="#MapAPIService.add_marker-68"><span class="linenos">68</span></a>        <span class="k">return</span> <span class="n">marker</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Pin an active report marker on the campus map.</p>
+</div>
+
+
+                            </div>
+                            <div id="MapAPIService.remove_marker" class="classattr">
+                                        <input id="MapAPIService.remove_marker-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">remove_marker</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span></span><span class="return-annotation">) -> <span class="nb">bool</span>:</span></span>
+
+                <label class="view-source-button" for="MapAPIService.remove_marker-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MapAPIService.remove_marker"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MapAPIService.remove_marker-70"><a href="#MapAPIService.remove_marker-70"><span class="linenos">70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">remove_marker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">report_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="MapAPIService.remove_marker-71"><a href="#MapAPIService.remove_marker-71"><span class="linenos">71</span></a><span class="w">        </span><span class="sd">"""Remove a report marker from the active map view when closed."""</span>
+</span><span id="MapAPIService.remove_marker-72"><a href="#MapAPIService.remove_marker-72"><span class="linenos">72</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_markers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">report_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Remove a report marker from the active map view when closed.</p>
+</div>
+
+
+                            </div>
+                </section>
+                <section id="MatchingService">
+                            <input id="MatchingService-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">MatchingService</span>:
+
+                <label class="view-source-button" for="MatchingService-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MatchingService"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MatchingService-75"><a href="#MatchingService-75"><span class="linenos"> 75</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MatchingService</span><span class="p">:</span>
+</span><span id="MatchingService-76"><a href="#MatchingService-76"><span class="linenos"> 76</span></a><span class="w">    </span><span class="sd">"""Automatically identifies potential matches between lost/found items."""</span>
+</span><span id="MatchingService-77"><a href="#MatchingService-77"><span class="linenos"> 77</span></a>
+</span><span id="MatchingService-78"><a href="#MatchingService-78"><span class="linenos"> 78</span></a>    <span class="nd">@staticmethod</span>
+</span><span id="MatchingService-79"><a href="#MatchingService-79"><span class="linenos"> 79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">find_potential_matches</span><span class="p">(</span>
+</span><span id="MatchingService-80"><a href="#MatchingService-80"><span class="linenos"> 80</span></a>        <span class="n">new_report</span><span class="p">:</span> <span class="n">ItemReport</span><span class="p">,</span>
+</span><span id="MatchingService-81"><a href="#MatchingService-81"><span class="linenos"> 81</span></a>        <span class="n">existing_reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">],</span>
+</span><span id="MatchingService-82"><a href="#MatchingService-82"><span class="linenos"> 82</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]:</span>
+</span><span id="MatchingService-83"><a href="#MatchingService-83"><span class="linenos"> 83</span></a><span class="w">        </span><span class="sd">"""Return active opposite-type reports sharing keywords or location."""</span>
+</span><span id="MatchingService-84"><a href="#MatchingService-84"><span class="linenos"> 84</span></a>        <span class="n">matches</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="MatchingService-85"><a href="#MatchingService-85"><span class="linenos"> 85</span></a>        <span class="n">new_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MatchingService-86"><a href="#MatchingService-86"><span class="linenos"> 86</span></a>            <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService-87"><a href="#MatchingService-87"><span class="linenos"> 87</span></a>            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">new_report</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="MatchingService-88"><a href="#MatchingService-88"><span class="linenos"> 88</span></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="MatchingService-89"><a href="#MatchingService-89"><span class="linenos"> 89</span></a>        <span class="p">}</span>
+</span><span id="MatchingService-90"><a href="#MatchingService-90"><span class="linenos"> 90</span></a>        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">existing_reports</span><span class="p">:</span>
+</span><span id="MatchingService-91"><a href="#MatchingService-91"><span class="linenos"> 91</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_id</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_id</span><span class="p">:</span>
+</span><span id="MatchingService-92"><a href="#MatchingService-92"><span class="linenos"> 92</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService-93"><a href="#MatchingService-93"><span class="linenos"> 93</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="MatchingService-94"><a href="#MatchingService-94"><span class="linenos"> 94</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService-95"><a href="#MatchingService-95"><span class="linenos"> 95</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_type</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_type</span><span class="p">:</span>
+</span><span id="MatchingService-96"><a href="#MatchingService-96"><span class="linenos"> 96</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService-97"><a href="#MatchingService-97"><span class="linenos"> 97</span></a>            <span class="n">cand_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MatchingService-98"><a href="#MatchingService-98"><span class="linenos"> 98</span></a>                <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService-99"><a href="#MatchingService-99"><span class="linenos"> 99</span></a>                <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="MatchingService-100"><a href="#MatchingService-100"><span class="linenos">100</span></a>                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="MatchingService-101"><a href="#MatchingService-101"><span class="linenos">101</span></a>            <span class="p">}</span>
+</span><span id="MatchingService-102"><a href="#MatchingService-102"><span class="linenos">102</span></a>            <span class="n">same_loc</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="MatchingService-103"><a href="#MatchingService-103"><span class="linenos">103</span></a>                <span class="n">candidate</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService-104"><a href="#MatchingService-104"><span class="linenos">104</span></a>            <span class="p">)</span>
+</span><span id="MatchingService-105"><a href="#MatchingService-105"><span class="linenos">105</span></a>            <span class="k">if</span> <span class="n">new_words</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">cand_words</span><span class="p">)</span> <span class="ow">or</span> <span class="n">same_loc</span><span class="p">:</span>
+</span><span id="MatchingService-106"><a href="#MatchingService-106"><span class="linenos">106</span></a>                <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+</span><span id="MatchingService-107"><a href="#MatchingService-107"><span class="linenos">107</span></a>        <span class="k">return</span> <span class="n">matches</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Automatically identifies potential matches between lost/found items.</p>
+</div>
+
+
+                            <div id="MatchingService.find_potential_matches" class="classattr">
+                                        <input id="MatchingService.find_potential_matches-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-staticmethod">@staticmethod</div>
+
+        <span class="def">def</span>
+        <span class="name">find_potential_matches</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">new_report</span><span class="p">:</span> <span class="n"><a href="models.html#ItemReport">models.ItemReport</a></span>,</span><span class="param">	<span class="n">existing_reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n"><a href="models.html#ItemReport">models.ItemReport</a></span><span class="p">]</span></span><span class="return-annotation">) -> <span class="n">List</span><span class="p">[</span><span class="n"><a href="models.html#ItemReport">models.ItemReport</a></span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="MatchingService.find_potential_matches-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MatchingService.find_potential_matches"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MatchingService.find_potential_matches-78"><a href="#MatchingService.find_potential_matches-78"><span class="linenos"> 78</span></a>    <span class="nd">@staticmethod</span>
+</span><span id="MatchingService.find_potential_matches-79"><a href="#MatchingService.find_potential_matches-79"><span class="linenos"> 79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">find_potential_matches</span><span class="p">(</span>
+</span><span id="MatchingService.find_potential_matches-80"><a href="#MatchingService.find_potential_matches-80"><span class="linenos"> 80</span></a>        <span class="n">new_report</span><span class="p">:</span> <span class="n">ItemReport</span><span class="p">,</span>
+</span><span id="MatchingService.find_potential_matches-81"><a href="#MatchingService.find_potential_matches-81"><span class="linenos"> 81</span></a>        <span class="n">existing_reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">],</span>
+</span><span id="MatchingService.find_potential_matches-82"><a href="#MatchingService.find_potential_matches-82"><span class="linenos"> 82</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]:</span>
+</span><span id="MatchingService.find_potential_matches-83"><a href="#MatchingService.find_potential_matches-83"><span class="linenos"> 83</span></a><span class="w">        </span><span class="sd">"""Return active opposite-type reports sharing keywords or location."""</span>
+</span><span id="MatchingService.find_potential_matches-84"><a href="#MatchingService.find_potential_matches-84"><span class="linenos"> 84</span></a>        <span class="n">matches</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ItemReport</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="MatchingService.find_potential_matches-85"><a href="#MatchingService.find_potential_matches-85"><span class="linenos"> 85</span></a>        <span class="n">new_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MatchingService.find_potential_matches-86"><a href="#MatchingService.find_potential_matches-86"><span class="linenos"> 86</span></a>            <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService.find_potential_matches-87"><a href="#MatchingService.find_potential_matches-87"><span class="linenos"> 87</span></a>            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">new_report</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="MatchingService.find_potential_matches-88"><a href="#MatchingService.find_potential_matches-88"><span class="linenos"> 88</span></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="MatchingService.find_potential_matches-89"><a href="#MatchingService.find_potential_matches-89"><span class="linenos"> 89</span></a>        <span class="p">}</span>
+</span><span id="MatchingService.find_potential_matches-90"><a href="#MatchingService.find_potential_matches-90"><span class="linenos"> 90</span></a>        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">existing_reports</span><span class="p">:</span>
+</span><span id="MatchingService.find_potential_matches-91"><a href="#MatchingService.find_potential_matches-91"><span class="linenos"> 91</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_id</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_id</span><span class="p">:</span>
+</span><span id="MatchingService.find_potential_matches-92"><a href="#MatchingService.find_potential_matches-92"><span class="linenos"> 92</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService.find_potential_matches-93"><a href="#MatchingService.find_potential_matches-93"><span class="linenos"> 93</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"RESOLVED"</span><span class="p">:</span>
+</span><span id="MatchingService.find_potential_matches-94"><a href="#MatchingService.find_potential_matches-94"><span class="linenos"> 94</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService.find_potential_matches-95"><a href="#MatchingService.find_potential_matches-95"><span class="linenos"> 95</span></a>            <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">report_type</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">report_type</span><span class="p">:</span>
+</span><span id="MatchingService.find_potential_matches-96"><a href="#MatchingService.find_potential_matches-96"><span class="linenos"> 96</span></a>                <span class="k">continue</span>
+</span><span id="MatchingService.find_potential_matches-97"><a href="#MatchingService.find_potential_matches-97"><span class="linenos"> 97</span></a>            <span class="n">cand_words</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="MatchingService.find_potential_matches-98"><a href="#MatchingService.find_potential_matches-98"><span class="linenos"> 98</span></a>                <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService.find_potential_matches-99"><a href="#MatchingService.find_potential_matches-99"><span class="linenos"> 99</span></a>                <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="MatchingService.find_potential_matches-100"><a href="#MatchingService.find_potential_matches-100"><span class="linenos">100</span></a>                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>
+</span><span id="MatchingService.find_potential_matches-101"><a href="#MatchingService.find_potential_matches-101"><span class="linenos">101</span></a>            <span class="p">}</span>
+</span><span id="MatchingService.find_potential_matches-102"><a href="#MatchingService.find_potential_matches-102"><span class="linenos">102</span></a>            <span class="n">same_loc</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="MatchingService.find_potential_matches-103"><a href="#MatchingService.find_potential_matches-103"><span class="linenos">103</span></a>                <span class="n">candidate</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">new_report</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="MatchingService.find_potential_matches-104"><a href="#MatchingService.find_potential_matches-104"><span class="linenos">104</span></a>            <span class="p">)</span>
+</span><span id="MatchingService.find_potential_matches-105"><a href="#MatchingService.find_potential_matches-105"><span class="linenos">105</span></a>            <span class="k">if</span> <span class="n">new_words</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">cand_words</span><span class="p">)</span> <span class="ow">or</span> <span class="n">same_loc</span><span class="p">:</span>
+</span><span id="MatchingService.find_potential_matches-106"><a href="#MatchingService.find_potential_matches-106"><span class="linenos">106</span></a>                <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+</span><span id="MatchingService.find_potential_matches-107"><a href="#MatchingService.find_potential_matches-107"><span class="linenos">107</span></a>        <span class="k">return</span> <span class="n">matches</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Return active opposite-type reports sharing keywords or location.</p>
 </div>
 
 

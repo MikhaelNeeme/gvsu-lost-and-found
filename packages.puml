@@ -6,10 +6,16 @@ package "models" as models {
 }
 package "services" as services {
 }
+package "storage" as storage {
+}
 package "system" as system {
 }
 app --> models
+app --> storage
 app --> system
+services --> models
+storage --> models
 system --> models
 system --> services
+system --> storage
 @enduml
